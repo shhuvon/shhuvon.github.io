@@ -176,7 +176,12 @@
   .person h3 .bn{display:block;font-style:normal;font-size:.62em;margin-bottom:.2rem}
   .person h3 .dates{display:block;font-style:normal;font-size:.95rem;color:var(--pencil);margin-top:.35rem}
   .person p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-  .film-return figure{max-width:21rem}
+  .film-return figure,.book figure{max-width:21rem}
+  /* a quiet typographic cover, used until a real cover image is added */
+  .type-cover{aspect-ratio:2/3;background:var(--canvas);display:flex;flex-direction:column;justify-content:space-between;
+    padding:2rem 1.75rem;color:var(--graphite);font-size:.9rem;line-height:1.4}
+  .type-cover strong{font-weight:200;font-style:italic;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15}
+  .type-cover span:last-child{color:var(--pencil)}
   .returns-body h3{margin:0 0 .5rem;font-size:1.4rem;font-weight:300;font-style:italic;line-height:1.35}
   @media (max-width:760px){
     .person{grid-template-columns:1fr;gap:1.5rem;margin-bottom:6rem}
@@ -219,6 +224,7 @@
             <li><a href="#research">Research</a></li>
             <li><a href="#lamps">Lamps</a></li>
             <li><a href="#returns">Returns</a></li>
+            <li><a href="#books">Books</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -410,7 +416,28 @@
         </div>
       </article>
     </div>
-    <nav class="album-nav" aria-label="More"><a href="#lamps">‹ The Lamps I Walk By</a><a href="#">Home ›</a></nav>
+    <nav class="album-nav" aria-label="More"><a href="#lamps">‹ The Lamps I Walk By</a><a href="#books">Where I Went Missing ›</a></nav>
+  </section>
+
+  <!-- ================= WHERE I WENT MISSING (books, its own page) =================
+       To add a book: copy one <article> block. For a real cover, replace the
+       <div class="type-cover">…</div> with <img src="images/books/name.jpg" alt="Cover of …">. -->
+  <section class="page-view" id="page-books" hidden>
+    <div class="album-top">
+      <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
+      <nav class="sub-nav" aria-label="Main"></nav>
+    </div>
+    <h2 class="page-title">Where I Went Missing</h2>
+    <div class="people">
+      <article class="person book">
+        <figure><div class="type-cover" aria-hidden="true"><span>Fyodor Dostoevsky</span><strong>The Brothers Karamazov</strong><span>1880</span></div></figure>
+        <div class="person-text">
+          <h3><em>The Brothers Karamazov</em><span class="dates">Fyodor Dostoevsky, 1880</span></h3>
+          <p>Three brothers, one murdered father, and every question I have ever been afraid to ask about God, guilt and love, argued out in candlelit rooms until morning. I went into it as a reader and came out as someone who had sat beside Alyosha at the monastery and Ivan at the edge of his own mind.</p>
+        </div>
+      </article>
+    </div>
+    <nav class="album-nav" aria-label="More"><a href="#returns">‹ Films I Return To</a><a href="#">Home ›</a></nav>
   </section>
 
   <footer>
@@ -554,6 +581,7 @@ const PAGES = {
   "#research": ["page-research", "Research"],
   "#lamps":    ["page-lamps",    "The Lamps I Walk By"],
   "#returns":  ["page-returns",  "Films I Return To"],
+  "#books":    ["page-books",    "Where I Went Missing"],
   "#contact":  ["page-contact",  "Contact"]
 };
 /* the same menu at the top of every page, with the current page marked */
