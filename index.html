@@ -173,7 +173,7 @@
   .person h3 .bn{display:block;font-style:normal;font-size:.62em;margin-bottom:.2rem}
   .person h3 .dates{display:block;font-style:normal;font-size:.95rem;color:var(--pencil);margin-top:.35rem}
   .person p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-  .returns-body{max-width:36rem;margin:0 8vw 0 auto}
+  .film-return figure{max-width:21rem}
   .returns-body h3{margin:0 0 .5rem;font-size:1.4rem;font-weight:300;font-style:italic;line-height:1.35}
   @media (max-width:760px){
     .person{grid-template-columns:1fr;gap:1.5rem;margin-bottom:6rem}
@@ -353,25 +353,35 @@
       <a href="#">Home</a>
     </div>
     <h2 class="page-title">Films I Return To</h2>
-    <div class="returns-body">
-        <ul class="return-list">
-          <li>
-            <h3><em>Interstellar</em><span class="dates">Christopher Nolan, 2014</span></h3>
-            <p>A father leaves a dying earth and loses his children to time, and the journey breaks my heart every single time I take it. Somewhere between the stars and a dusty bookshelf, the world becomes a mystery again, too large to understand and too beautiful to stop looking at.</p>
-          </li>
-          <li>
-            <h3><em>The Tree of Life</em><span class="dates">Terrence Malick, 2011</span></h3>
-            <p>From the first light of the universe to a mother’s hand resting on a child’s back, Malick holds everything in the same tender gaze. Watching it, I feel stitched back into the world, its grief and its quarrels included.</p>
-          </li>
-          <li>
-            <h3><em>The New World</em><span class="dates">Terrence Malick, 2005</span></h3>
-            <p>Wind moves through tall grass, a river refuses to belong to anyone, and two strangers slowly learn each other’s silence. Even as history arrives with its violence, the film lets me feel the earth breathing quietly beneath us all.</p>
-          </li>
-          <li>
-            <h3><em>The Qatsi Trilogy</em><span class="dates">Godfrey Reggio, 1982–2002</span></h3>
-            <p>Without a single spoken word, <em>Koyaanisqatsi</em>, <em>Powaqqatsi</em> and <em>Naqoyqatsi</em> look down on our cities, our crowds and our machines as if from somewhere beyond the world. It feels like being watched by God: not judged, only seen, in all our hurry and all our hunger.</p>
-          </li>
-        </ul>
+    <div class="people">
+      <article class="person film-return">
+        <figure><img src="images/returns/interstellar.jpg" alt="Poster for Interstellar" loading="lazy"></figure>
+        <div class="person-text">
+          <h3><em>Interstellar</em><span class="dates">Christopher Nolan, 2014</span></h3>
+          <p>A father leaves a dying earth and loses his children to time, and the journey breaks my heart every single time I take it. Somewhere between the stars and a dusty bookshelf, the world becomes a mystery again, too large to understand and too beautiful to stop looking at.</p>
+        </div>
+      </article>
+      <article class="person film-return">
+        <figure><img src="images/returns/tree-of-life.jpg" alt="Poster for The Tree of Life" loading="lazy"></figure>
+        <div class="person-text">
+          <h3><em>The Tree of Life</em><span class="dates">Terrence Malick, 2011</span></h3>
+          <p>From the first light of the universe to a mother’s hand resting on a child’s back, Malick holds everything in the same tender gaze. Watching it, I feel stitched back into the world, its grief and its quarrels included.</p>
+        </div>
+      </article>
+      <article class="person film-return">
+        <figure><img src="images/returns/new-world.jpg" alt="Poster for The New World" loading="lazy"></figure>
+        <div class="person-text">
+          <h3><em>The New World</em><span class="dates">Terrence Malick, 2005</span></h3>
+          <p>Wind moves through tall grass, a river refuses to belong to anyone, and two strangers slowly learn each other’s silence. Even as history arrives with its violence, the film lets me feel the earth breathing quietly beneath us all.</p>
+        </div>
+      </article>
+      <article class="person film-return">
+        <figure><img src="images/returns/qatsi.jpg" alt="Poster for The Qatsi Trilogy" loading="lazy"></figure>
+        <div class="person-text">
+          <h3><em>The Qatsi Trilogy</em><span class="dates">Godfrey Reggio, 1982–2002</span></h3>
+          <p>Without a single spoken word, <em>Koyaanisqatsi</em>, <em>Powaqqatsi</em> and <em>Naqoyqatsi</em> look down on our cities, our crowds and our machines as if from somewhere beyond the world. It feels like being watched by God: not judged, only seen, in all our hurry and all our hunger.</p>
+        </div>
+      </article>
     </div>
     <nav class="album-nav" aria-label="More"><a href="#lamps">‹ The Lamps I Walk By</a><a href="#">Home ›</a></nav>
   </section>
