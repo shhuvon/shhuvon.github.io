@@ -128,6 +128,16 @@
   .room ul.elsewhere{margin-top:1.5rem;font-size:.95rem}
   .room h3{font-size:1rem;font-weight:400;color:var(--pencil);margin:2.5rem 0 .75rem}
   .room h2 + h3{margin-top:0}
+  /* The Lamps I Walk By / Films I Return To */
+  .lamp-list,.return-list{list-style:none;margin:0;padding:0}
+  .lamp-list li,.return-list li{padding:0 0 2.25rem}
+  .room .lamp-list h3,.room .return-list h3{margin:0 0 .5rem;color:var(--graphite);font-size:1.25rem;font-weight:300;font-style:italic;line-height:1.35}
+  .lamp-list h3 .bn{font-style:normal;font-size:1.05rem;margin-right:.35rem}
+  .lamp-list .dates,.return-list .dates{display:block;font-style:normal;font-size:.9rem;color:var(--pencil);margin-top:.15rem}
+  /* a small lamp: one warm point of light beside each name */
+  .lamp{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin:0 .75rem .2rem 0;vertical-align:middle;
+    background:#E2B04A;box-shadow:0 0 .6rem .25rem rgba(226,176,74,.45)}
+  .lamp-list p,.return-list p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   .room ul.entries + p{margin-top:1.5rem}
   .room ul.entries li{padding:.4rem 0;line-height:1.6}
   .room ul.entries strong{display:block;font-weight:400}
@@ -155,7 +165,7 @@
   @media (max-width:560px){
     .masonry,.masonry.cols-2{column-count:1}
     .motto{padding-left:0}
-    .index{gap:1.25rem}
+    .index{gap:.15rem 1rem}
     .album-head{grid-template-columns:1fr}
     .room{margin:0 0 6rem}
     .tile figcaption{opacity:1}
@@ -183,6 +193,8 @@
             <li><a href="#films">Films</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#research">Research</a></li>
+            <li><a href="#lamps">Lamps</a></li>
+            <li><a href="#films-i-return-to">Returns</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -235,6 +247,50 @@
           <li>“Adaptation Beyond the Text: <em>Uttara</em> as a Hypertext of <em>Uratiya</em>.” International Comparative Literature Association (ICLA) Congress, Seoul, 2025.</li>
           <li>“The Outsider’s Dispassion: A Comparative Study of Meursault in <em>The Stranger</em> and Mustafa Saeed in <em>Season of Migration to the North</em>.” ICLA Congress, Seoul, 2025.</li>
           <li>“Opposing Commodification and Accommodating the Commoner in Film: Kamar Ahmed Simon’s <em>Are You Listening!</em>” National Conference on Journalism, Media and Communication, Jahangirnagar University, 2023. In Bangla.</li>
+        </ul>
+      </section>
+
+      <section class="room lamps" id="lamps">
+        <h2>The Lamps I Walk By</h2>
+        <ul class="lamp-list">
+          <li>
+            <h3><span class="lamp" aria-hidden="true"></span>Fyodor Dostoevsky<span class="dates">1821–1881</span></h3>
+            <p>No one has gone deeper into the human mind, into its guilt, its faith and its fevers. I return to him to remember how much darkness and grace a single person can hold.</p>
+          </li>
+          <li>
+            <h3><span class="lamp" aria-hidden="true"></span><span class="bn" lang="bn">রবীন্দ্রনাথ ঠাকুর</span> Rabindranath Tagore<span class="dates">1861–1941</span></h3>
+            <p>His spirituality taught me that the divine can live in a song, a river, a passing afternoon. Through him, the world itself began to feel like a kind of prayer.</p>
+          </li>
+          <li>
+            <h3><span class="lamp" aria-hidden="true"></span>Karl Marx<span class="dates">1818–1883</span></h3>
+            <p>When the spiritual conversation falls silent, he shows me the world as it really is: work, wages, land, and who owns them. He taught me to look at a factory floor and see history.</p>
+          </li>
+          <li>
+            <h3><span class="lamp" aria-hidden="true"></span>Carl Sagan<span class="dates">1934–1996</span></h3>
+            <p>He helped me understand life as part of the whole universe, a small and astonishing event among the stars. Because of him, a pale sky over a river can feel like a window into the cosmos.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="room returns" id="films-i-return-to">
+        <h2>Films I Return To</h2>
+        <ul class="return-list">
+          <li>
+            <h3><em>Interstellar</em><span class="dates">Christopher Nolan, 2014</span></h3>
+            <p>A father leaves a dying earth and loses his children to time, and the journey breaks my heart every single time I take it. Somewhere between the stars and a dusty bookshelf, the world becomes a mystery again, too large to understand and too beautiful to stop looking at.</p>
+          </li>
+          <li>
+            <h3><em>The Tree of Life</em><span class="dates">Terrence Malick, 2011</span></h3>
+            <p>From the first light of the universe to a mother’s hand resting on a child’s back, Malick holds everything in the same tender gaze. Watching it, I feel stitched back into the world, its grief and its quarrels included.</p>
+          </li>
+          <li>
+            <h3><em>The New World</em><span class="dates">Terrence Malick, 2005</span></h3>
+            <p>Wind moves through tall grass, a river refuses to belong to anyone, and two strangers slowly learn each other’s silence. Even as history arrives with its violence, the film lets me feel the earth breathing quietly beneath us all.</p>
+          </li>
+          <li>
+            <h3><em>The Qatsi Trilogy</em><span class="dates">Godfrey Reggio, 1982–2002</span></h3>
+            <p>Without a single spoken word, <em>Koyaanisqatsi</em>, <em>Powaqqatsi</em> and <em>Naqoyqatsi</em> look down on our cities, our crowds and our machines as if from somewhere beyond the world. It feels like being watched by God: not judged, only seen, in all our hurry and all our hunger.</p>
+          </li>
         </ul>
       </section>
 
