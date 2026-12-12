@@ -3,272 +3,406 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shiblul Haque Shuvon — Filmmaker and film researcher</title>
-<meta name="description" content="Shiblul Haque Shuvon is a documentary filmmaker and film researcher from Bangladesh, working on slow cinema, film aesthetics and climate displacement.">
+<title>Shiblul Haque Shuvon</title>
+<meta name="description" content="Shiblul Haque Shuvon, filmmaker from Bangladesh. Einmal ist keinmal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,200;1,300&family=Tiro+Bangla&display=swap" rel="stylesheet">
 <style>
   :root{
-    --mist:#DCE1DD;      /* page: river fog */
-    --haze:#EDF0EC;      /* lighter fog, panels */
-    --riverbed:#26332F;  /* text: deep wet slate */
-    --silt:#5E665C;      /* secondary text */
-    --reed:#9AA294;      /* rules, quiet lines */
-    --marigold:#D9961A;  /* festival garlands; used rarely */
-    --measure:34rem;
+    --wall:#F6F6F3;        /* gallery white */
+    --graphite:#262624;    /* text, and the frame behind each still */
+    --pencil:#85857F;      /* secondary text */
+    --canvas:#E3E3DD;      /* placeholder for stills not yet uploaded */
+    --ultramarine:#2D3F8E; /* the one pigment: links on hover, focus */
+    --gap:1.25rem;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--mist);color:var(--riverbed);
-    font-family:"Spectral",Georgia,serif;font-weight:300;
-    font-size:1.125rem;line-height:1.7;
-    -webkit-font-smoothing:antialiased;
+  body{margin:0;background:var(--wall);color:var(--graphite);
+    font-family:"Spectral",Georgia,serif;font-weight:300;font-size:1.0625rem;line-height:1.75;
+    -webkit-font-smoothing:antialiased}
+  body.locked{overflow:hidden}
+  .bn{font-family:"Tiro Bangla","Spectral",serif}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+  a:hover{color:var(--ultramarine);border-bottom-color:currentColor}
+  a:focus-visible,button:focus-visible{outline:1px solid var(--ultramarine);outline-offset:5px}
+  :root{--pad:clamp(1.25rem,5vw,5rem)}
+  .page{padding:0 var(--pad)}
+  [hidden]{display:none !important}
+
+  /* ---------- first wall: a film still, the name and the motto ---------- */
+  /* The still (Ouroboros Wave) fills the screen; the words sit in its pale sky. */
+  .wall{position:relative;min-height:100vh;min-height:100svh;margin:0 calc(-1 * var(--pad));
+    padding:2rem var(--pad);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:#D9D4C4}
+  .wall-still{position:absolute;inset:0;
+    background:linear-gradient(to bottom,rgba(240,238,230,.88) 0,rgba(240,238,230,.55) 9rem,rgba(240,238,230,0) 16rem),
+               url("images/hero.jpg") 55% 50% / cover no-repeat;
+    opacity:0;animation:dry 2.4s ease-out .1s forwards}
+  .wall > :not(.wall-still){position:relative}
+  .wall-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+  .name{font-size:1rem;font-weight:400;margin:0}
+  .name a{border:0}
+  .motto{align-self:start;padding:14vh 0 0 12vw}
+  .motto p{margin:0;font-style:italic;font-weight:200;line-height:1;letter-spacing:-.015em;
+    font-size:clamp(2.8rem,9vw,8rem);opacity:0;animation:dry 2.8s ease-out 1.2s forwards}
+  .motto span{display:block;margin-top:1.25rem;font-size:1rem;color:#5E5B52;opacity:0;animation:dry 2s ease-out 3.2s forwards}
+  @keyframes dry{to{opacity:1}}
+  .still-credit{justify-self:end;font-size:.85rem;font-style:italic;color:rgba(246,246,243,.85);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+  .index{display:flex;gap:2rem;font-size:1rem;margin:0;padding:0;list-style:none;flex-wrap:wrap}
+
+  /* ---------- masonry ---------- */
+  .masonry{column-count:3;column-gap:var(--gap)}
+  .tile{break-inside:avoid;margin:0 0 var(--gap);position:relative;display:block;width:100%;
+    background:var(--graphite);overflow:hidden;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+  .tile:hover{border:0}
+  .tile .pic{display:block;width:100%;transition:transform .45s ease}
+  .tile img.pic{height:auto}
+  .tile .blank{background:var(--canvas)}
+  .tile:hover .pic,.tile:focus-visible .pic{transform:scale(.95)}
+  .tile figcaption{position:absolute;inset:auto 0 0 0;padding:2.5rem 1.25rem 1.1rem;color:var(--wall);
+    background:linear-gradient(to top,rgba(38,38,36,.75),rgba(38,38,36,0));
+    opacity:0;transition:opacity .35s ease;pointer-events:none;line-height:1.4}
+  .tile:hover figcaption,.tile:focus-visible figcaption{opacity:1}
+  .tile figcaption strong{display:block;font-weight:400;font-style:italic;font-size:1.05rem}
+  .tile figcaption span{font-size:.9rem;opacity:.85}
+  .tile figcaption .bn{font-style:normal;display:block;font-size:1rem;margin-bottom:.1rem}
+  .tile.blankcap figcaption{opacity:1;color:var(--graphite);background:none}
+
+  .films{padding:8rem 0 3rem}
+  /* other films: a quiet list, like the back page of an exhibition catalogue */
+  .other-films{max-width:40rem;margin:7rem 0 0 auto;margin-right:8vw}
+  .other-films ul{list-style:none;margin:0 0 4rem;padding:0}
+  .other-films li{padding:.55rem 0;line-height:1.55}
+  .other-films em{display:block;font-weight:400}
+  .other-films li span{color:var(--pencil);font-size:.95rem}
+  .other-films em .bn{font-style:normal;margin-right:.4rem}
+  @media (max-width:560px){ .other-films{margin:5rem 0 0} }
+  .section-name{font-size:1rem;font-weight:400;color:var(--pencil);margin:0 0 2rem}
+
+  /* ---------- album (one film) ---------- */
+  .album{padding:2rem 0 4rem;min-height:100vh}
+  .album-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:6rem}
+  .album-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem 4rem;margin-bottom:4rem;align-items:end}
+  .album-head h2{margin:0;font-weight:200;font-style:italic;line-height:1.05;font-size:clamp(2.2rem,6vw,4.5rem);letter-spacing:-.01em}
+  .album-head h2 .bn{display:block;font-style:normal;font-size:.6em;line-height:1.5;margin-bottom:.3rem}
+  .album-head .meta{color:var(--pencil);margin:0}
+  .album-head .note{margin:1rem 0 0;max-width:30rem}
+  .album-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;font-size:1rem}
+
+  /* ---------- text rooms ---------- */
+  .room{max-width:31rem;margin:0 8vw 9rem auto}
+  .room h2{font-size:1rem;font-weight:400;margin:0 0 1.5rem;color:var(--pencil)}
+  .room p{margin:0 0 1.1rem}
+  .room ul{list-style:none;margin:0;padding:0}
+  .room ul.elsewhere{margin-top:1.5rem;font-size:.95rem}
+  footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:3rem 0 2rem;font-size:.9rem;color:var(--pencil)}
+
+  /* ---------- lightbox ---------- */
+  .lightbox{position:fixed;inset:0;z-index:50;background:rgba(24,24,22,.97);color:var(--wall);
+    display:grid;grid-template-rows:auto 1fr auto;padding:1rem clamp(1rem,3vw,2rem)}
+  .lb-bar{display:flex;justify-content:space-between;align-items:center;font-size:.95rem;color:#B9B9B2}
+  .lb-stage{display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+  .lb-stage img,.lb-stage .blank{max-width:100%;max-height:78vh;display:block}
+  .lb-stage .blank{width:min(80vw,1100px);aspect-ratio:16/9;background:#3A3A37}
+  .lb-cap{text-align:center;padding:1rem 0 .5rem;line-height:1.5}
+  .lb-cap strong{font-weight:300;font-style:italic}
+  .lb-btn{background:none;border:0;color:var(--wall);font:inherit;cursor:pointer;padding:.5rem .75rem;opacity:.75}
+  .lb-btn:hover{opacity:1}
+  .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);font-size:2rem;line-height:1}
+  .lb-prev{left:0}.lb-next{right:0}
+
+  .masonry.cols-2{column-count:2}
+  @media (max-width:900px){ .masonry{column-count:2} }
+  @media (max-width:560px){
+    .masonry,.masonry.cols-2{column-count:1}
+    .motto{padding-left:0}
+    .index{gap:1.25rem}
+    .album-head{grid-template-columns:1fr}
+    .room{margin:0 0 6rem}
+    .tile figcaption{opacity:1}
+    .lb-prev,.lb-next{top:auto;bottom:-3rem;transform:none}
   }
-  .bn{font-family:"Tiro Bangla","Spectral",serif;font-weight:400}
-  a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--reed)}
-  a:hover{text-decoration-color:var(--marigold)}
-  a:focus-visible{outline:2px solid var(--riverbed);outline-offset:4px;border-radius:2px}
-  .wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
-
-  /* ---------- header ---------- */
-  header.top{position:absolute;inset:0 0 auto 0;z-index:3}
-  header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;padding-top:1.5rem;font-size:1rem}
-  header.top nav a{margin-left:1.5rem;text-decoration:none}
-  header.top nav a:hover{text-decoration:underline;text-decoration-color:var(--marigold)}
-  .home{text-decoration:none;font-weight:400}
-
-  /* ---------- hero: the fog ---------- */
-  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-  .fog{position:absolute;inset:-20%;pointer-events:none}
-  .fog span{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;
-    background:radial-gradient(closest-side,#F7F8F5,rgba(247,248,245,0))}
-  .fog span:nth-child(1){width:70vw;height:40vh;left:5%;top:25%;animation:drift 38s ease-in-out infinite alternate}
-  .fog span:nth-child(2){width:60vw;height:35vh;left:40%;top:45%;animation:drift 46s ease-in-out infinite alternate-reverse}
-  .fog span:nth-child(3){width:50vw;height:30vh;left:15%;top:60%;animation:drift 54s ease-in-out infinite alternate}
-  .fog span:nth-child(4){width:80vw;height:30vh;left:-10%;top:10%;opacity:.5;animation:drift 62s ease-in-out infinite alternate-reverse}
-  @keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(8%)}}
-
-  /* single orchestrated moment: the mist lifts on load */
-  .veil{position:absolute;inset:0;background:var(--haze);z-index:2;animation:lift 3.2s ease-out .3s forwards;pointer-events:none}
-  @keyframes lift{to{opacity:0;visibility:hidden}}
-
-  .hero-text{position:relative;z-index:1;padding-bottom:12vh;width:100%}
-  .hero h1{
-    font-weight:300;letter-spacing:-.02em;line-height:.95;margin:0;
-    font-size:clamp(3.2rem,11vw,9.5rem);
-  }
-  .hero h1 .surname{display:block;padding-left:.9em;color:var(--silt)}
-  .hero p{max-width:30rem;margin:2rem 0 0;font-size:1.25rem;line-height:1.55}
-
-  /* ---------- sections ---------- */
-  section{padding:7rem 0}
-  section + section{border-top:1px solid var(--reed)}
-  h2{font-weight:300;font-style:italic;font-size:2.25rem;line-height:1.2;margin:0 0 3rem}
-  .measure{max-width:var(--measure)}
-
-  /* films: title on the left, facts on the right, like a credit card in a festival catalogue */
-  .film{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem 4rem;padding:3rem 0}
-  .film + .film{border-top:1px solid rgba(154,162,148,.5)}
-  .film h3{margin:0;font-weight:400;font-size:2rem;line-height:1.25}
-  .film h3 .bn{display:block;font-size:2.6rem;line-height:1.35}
-  .film h3 .en{display:block;font-style:italic;font-weight:300;font-size:1.35rem;color:var(--silt);margin-top:.3rem}
-  .film p{margin:0 0 1rem}
-  .facts{margin:1.5rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.25rem 1.25rem;font-size:1rem}
-  .facts dt{color:var(--silt)}
-  .facts dd{margin:0}
-  .status{display:inline-flex;align-items:center;gap:.5rem}
-  .status::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--marigold)}
-  .frame{grid-column:1 / -1;aspect-ratio:16/9;background:
-      linear-gradient(180deg,rgba(38,51,47,.0),rgba(38,51,47,.18)),
-      radial-gradient(120% 80% at 30% 40%,#F4F6F2,#C9CFC8 70%);
-    display:flex;align-items:flex-end;padding:1.25rem;color:var(--silt);font-size:.95rem;font-style:italic}
-  .frame iframe,.frame img{width:100%;height:100%;border:0;object-fit:cover;display:block}
-  .frame.filled{padding:0}
-
-  /* research */
-  .research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 4rem}
-  .research blockquote{margin:0;font-size:1.6rem;line-height:1.4;font-style:italic;font-weight:300}
-  .research blockquote cite{display:block;margin-top:1rem;font-size:1rem;font-style:normal;color:var(--silt)}
-
-  /* about */
-  .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 4rem}
-  .about h3{font-weight:400;font-size:1.15rem;margin:0 0 .75rem}
-  .about ul{list-style:none;padding:0;margin:0 0 2.25rem}
-  .about li{padding:.35rem 0}
-  .about li span{color:var(--silt)}
-
-  /* contact */
-  .contact{background:var(--riverbed);color:var(--haze);border-top:none}
-  .contact h2{color:var(--haze)}
-  .contact a{text-decoration-color:rgba(237,240,236,.4)}
-  .contact a:hover{text-decoration-color:var(--marigold)}
-  .contact a:focus-visible{outline-color:var(--haze)}
-  .contact .big{font-size:clamp(1.5rem,4vw,2.6rem);font-weight:300;margin:0 0 2.5rem;word-break:break-word}
-  .contact ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem 2rem;font-size:1.05rem}
-  footer{background:var(--riverbed);color:var(--reed);font-size:.9rem;padding:0 0 2.5rem}
-
-  @media (max-width:760px){
-    body{font-size:1.0625rem}
-    header.top nav a{margin-left:1rem}
-    .film,.research,.about{grid-template-columns:1fr}
-    .hero h1 .surname{padding-left:.4em}
-    section{padding:5rem 0}
-  }
-  @media (max-width:420px){ header.top nav a:nth-child(3){display:none} }
+  @media (hover:none){ .tile figcaption{opacity:1} }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .fog span{animation:none}
-    .veil{display:none}
+    .motto p,.motto span,.wall-still{animation:none;opacity:1}
+    .tile .pic,a,.tile figcaption{transition:none}
   }
 </style>
 </head>
 <body>
+<div class="page">
 
-<header class="top">
-  <div class="wrap">
-    <a class="home" href="#">Shuvon</a>
-    <nav aria-label="Main">
-      <a href="#films">Films</a>
-      <a href="#research">Research</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <!-- ================= HOME ================= -->
+  <div id="home">
+    <header class="wall">
+      <div class="wall-still" role="img" aria-label="Two figures holding hands on a riverbank under a pale sun, a still from Ouroboros Wave"></div>
+      <div class="wall-top">
+        <h1 class="name">Shiblul Haque Shuvon</h1>
+        <nav aria-label="Main">
+          <ul class="index">
+            <li><a href="#films">Films</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="motto">
+        <p lang="de">Einmal ist keinmal.</p>
+        <span>Once is never.</span>
+      </div>
+      <p class="still-credit"><a href="#film/ouroboros">Ouroboros Wave</a></p>
+    </header>
+
+    <main>
+      <section class="films" id="films" aria-label="Films">
+        <h2 class="section-name">Films</h2>
+        <div class="masonry" id="film-grid"></div>
+
+        <div class="other-films">
+          <h3 class="section-name">Other films</h3>
+          <ul>
+            <li><em>Sleepless Kiss</em><span>2024. An auto-ethnographic short: motherhood, and the wish to keep studying.</span></li>
+            <li><em>Ejaculation</em><span>2024. Video art. Voyeurism set against mediated violence.</span></li>
+            <li><em>Beyond Binary</em><span>2023. Documentary. The Mandi matrilineal system meets a patriarchal Bengali world. Liberation Docfest, 2024.</span></li>
+            <li><em>Between Up and Down</em><span>2023. Documentary. After the floods in Jamalpur.</span></li>
+            <li><em>Sukumar</em><span>2019. Documentary. The rhythm and life of the poet Sukumar Barua. Premiered at Dhaka Lit Fest, 2019.</span></li>
+          </ul>
+          <h3 class="section-name">In development</h3>
+          <ul>
+            <li><em><span class="bn" lang="bn">সাদা জামা</span> White Dress</em><span>Fiction feature, Dhaka. Screenplay.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="room about" id="about">
+        <h2>About</h2>
+        <p>I was born in Bangladesh, a country of rivers that keep changing their minds.</p>
+        <p>I make films slowly. I carry a small camera and a lot of patience, and I stay in a place until the people there forget me, until the drums, the laundry, the arguments and the birthdays begin to happen on their own.</p>
+        <p>My films keep returning to those who are told to leave and somehow stay: a colony on hospital land, a man standing in still water, a girl inside a broken mirror. Often the people in front of the camera play themselves, and the line between what happened and what is staged grows thin, the way it does in memory.</p>
+        <p>I came to cinema through comparative literature, and I still think of each shot as a sentence that has to earn its silence. I hold the frame still, let time pass inside it, and listen.</p>
+        <p>Through Shabdakalpadruma, the small house I founded for experimental films, and Fieldnotes, where I gather documentaries from the margins, I keep looking for the moment that happens only once. Einmal ist keinmal, the old saying goes: what happens once might as well not have happened. I film to prove it wrong.</p>
+        <p><a href="cv.pdf">CV</a></p>
+      </section>
+
+      <section class="room" id="contact">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:shhuvon@yahoo.com">shhuvon@yahoo.com</a></li>
+          <li><a href="tel:+8801927047976">+880 1927 047976</a></li>
+        </ul>
+        <ul class="elsewhere">
+          <li><a href="https://youtube.com/@FieldnotesbyShuvon">Fieldnotes on YouTube</a></li>
+          <li><a href="https://facebook.com/fieldnotesbyshuvon">Fieldnotes on Facebook</a></li>
+        </ul>
+      </section>
+    </main>
   </div>
-</header>
 
-<main>
-  <section class="hero" aria-label="Introduction" style="padding:0;border:0">
-    <div class="fog" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="veil" aria-hidden="true"></div>
-    <div class="wrap hero-text">
-      <h1>Shiblul Haque <span class="surname">Shuvon</span></h1>
-      <p>Documentary filmmaker and film researcher from Bangladesh. I make slow, patient films about people who keep living where they are told they cannot stay.</p>
+  <!-- ================= ONE FILM (filled in by the script) ================= -->
+  <section class="album" id="album" hidden aria-live="polite">
+    <div class="album-top">
+      <p class="name"><a href="#films">Shiblul Haque Shuvon</a></p>
+      <a href="#films">All films</a>
     </div>
-  </section>
-
-  <!-- ================= FILMS ================= -->
-  <section id="films">
-    <div class="wrap">
-      <h2>Films</h2>
-
-      <article class="film">
-        <div>
-          <h3><span class="bn" lang="bn">কুয়াশায় ঢাকের শব্দ</span><span class="en">Drumbeats in the Mist</span></h3>
-          <dl class="facts">
-            <dt>Status</dt><dd><span class="status">In production</span></dd>
-            <dt>Runtime</dt><dd>50–60 minutes (expected)</dd>
-            <dt>Format</dt><dd>Feature documentary, Bangla</dd>
-            <dt>Production</dt><dd>Facecard Production</dd>
-          </dl>
-        </div>
-        <div>
-          <p>A Harijan colony of some sixty people lives on hospital land in Bangladesh. When an eviction notice arrives, one family joins the protest, and their days go on anyway: work, festivals, drums, small joys.</p>
-          <p>The film stays with that ongoing life rather than with suffering. It watches how a community keeps its rhythm while the ground under it is being taken away.</p>
-        </div>
-        <!-- To show a still: replace the text below with <img src="images/drumbeats.jpg" alt="Describe the image"> and add class="filled" to this div.
-             To show a trailer: replace it with your Vimeo/YouTube embed <iframe ...></iframe> and add class="filled". -->
-        <div class="frame">Still from the film to come</div>
-      </article>
-
-      <article class="film">
-        <div>
-          <h3>[Title of your short documentary]</h3>
-          <dl class="facts">
-            <dt>Status</dt><dd>Completed, 2026</dd>
-            <dt>Runtime</dt><dd>14 min 30 s</dd>
-            <dt>Format</dt><dd>Short documentary</dd>
-          </dl>
-        </div>
-        <div>
-          <p>[Two or three sentences about the film: who or what it follows, where it was shot, and what it is really about.]</p>
-          <p>[Festival selections can go here once they come in.]</p>
-        </div>
-        <div class="frame">Trailer or still to come</div>
-      </article>
-
-      <article class="film">
-        <div>
-          <h3><span class="bn" lang="bn">সাদা জামা</span><span class="en">White Dress</span></h3>
-          <dl class="facts">
-            <dt>Status</dt><dd>Screenplay in development</dd>
-            <dt>Format</dt><dd>Fiction feature, Bangla</dd>
-            <dt>Setting</dt><dd>Dhaka</dd>
-          </dl>
-        </div>
-        <div>
-          <p>[A short logline for the story, one or two sentences.]</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ================= RESEARCH ================= -->
-  <section id="research">
-    <div class="wrap">
-      <h2>Research</h2>
-      <div class="research">
-        <blockquote>
-          Duration after Disaster: slow cinema and climate displacement in Bangladesh and the Philippines
-          <cite>Current research project</cite>
-        </blockquote>
-        <div class="measure">
-          <p>My research asks what long takes, dead time and unhurried observation can do that faster images cannot, especially when a film is about loss of land, home and climate.</p>
-          <p>I work on film aesthetics more broadly: on duration, landscape and the image of nature in cinema, with a long attachment to the films of Terrence Malick.</p>
-          <p>I come to film from the humanities, and I make films as a way of thinking alongside the writing.</p>
-        </div>
+    <div class="album-head">
+      <h2 id="album-title"></h2>
+      <div>
+        <div id="album-meta"></div>
+        <p class="note" id="album-note"></p>
       </div>
     </div>
+    <div class="masonry" id="still-grid"></div>
+    <nav class="album-nav" aria-label="Other films">
+      <a id="prev-film" href="#"></a>
+      <a id="next-film" href="#"></a>
+    </nav>
   </section>
 
-  <!-- ================= ABOUT ================= -->
-  <section id="about">
-    <div class="wrap">
-      <h2>About</h2>
-      <div class="about">
-        <div class="measure">
-          <p>I am Shiblul Haque Shuvon, a filmmaker and researcher from Bangladesh. I make documentaries with Facecard Production, mostly on small cameras and with small crews, staying with people for a long time.</p>
-          <p>[Add a sentence or two about where you are now and what you are looking for, such as graduate study, collaborators or festival partners.]</p>
-          <p><a href="cv.pdf">Download my CV (PDF)</a></p>
-        </div>
-        <div>
-          <h3>Education</h3>
-          <ul>
-            <li>MA, [Department], Jahangirnagar University</li>
-            <li>BA, [Department], Jahangirnagar University</li>
-          </ul>
-          <h3>Languages</h3>
-          <ul>
-            <li>Bengali <span>native</span></li>
-            <li>English <span>fluent (IELTS 7.5)</span></li>
-            <li>Hindi <span>strong speaking and listening</span></li>
-            <li>Persian <span>elementary</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+  <footer>
+    <span>© 2026 Shiblul Haque Shuvon</span>
+    <span lang="de">Einmal ist keinmal.</span>
+  </footer>
+</div>
 
-  <!-- ================= CONTACT ================= -->
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p class="big"><a href="mailto:shhuvon@yahoo.com">shhuvon@yahoo.com</a></p>
-      <ul>
-        <!-- Replace # with your real profile links, or delete the ones you don't use -->
-        <li><a href="#">Vimeo</a></li>
-        <li><a href="#">Letterboxd</a></li>
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">LinkedIn</a></li>
-      </ul>
-    </div>
-  </section>
-</main>
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Film still" hidden>
+  <div class="lb-bar">
+    <span id="lb-count"></span>
+    <button class="lb-btn" id="lb-close" type="button">Close</button>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous still">‹</button>
+    <div id="lb-media"></div>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next still">›</button>
+  </div>
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
 
-<footer>
-  <div class="wrap">© 2026 Shiblul Haque Shuvon</div>
-</footer>
+<script>
+/* =====================================================================
+   YOUR FILMS. This is the only part you need to edit.
 
+   - Upload stills to your repository, one folder per film:
+       images/drumbeats/01.jpg, 02.jpg ...
+   - "cover" is the still shown on the Films page.
+   - Each still has a file and, if you like, a short caption.
+   - "shape" is only used until the real photo is uploaded
+     (wide, classic 4:3, tall or square), so the empty grid still looks right.
+   - To add a film, copy one { ... } block and change it.
+   ===================================================================== */
+const FILMS = [
+  {
+    id: "drumbeats",
+    bangla: "কুয়াশায় ঢাকের শব্দ",
+    title: "Drumbeats in the Mist",
+    meta: ["In production", "Feature documentary", "Director, editor"],
+    note: "A family in a Harijan colony on hospital land, facing eviction. Memory, nostalgia, and a community that keeps its rhythm while the ground is taken away.",
+    cover: { src: "images/drumbeats/01.jpg", shape: "wide" },
+    /* "full" (optional) is the uncropped frame shown in the lightbox */
+    stills: [
+      { src: "images/drumbeats/01.jpg", shape: "wide", caption: "" },
+      { src: "images/drumbeats/02.jpg", shape: "wide", caption: "" },
+      { src: "images/drumbeats/03.jpg", shape: "wide", caption: "" },
+      { src: "images/drumbeats/04.jpg", full: "images/drumbeats/04-full.jpg", shape: "tall", caption: "" },
+      { src: "images/drumbeats/05.jpg", shape: "wide", caption: "" },
+      { src: "images/drumbeats/06.jpg", full: "images/drumbeats/06-full.jpg", shape: "tall", caption: "" },
+      { src: "images/drumbeats/07.jpg", shape: "wide", caption: "" }
+    ]
+  },
+  {
+    id: "ouroboros",
+    bangla: "",
+    title: "Ouroboros Wave",
+    meta: ["2025", "Docu-fiction", "Director", "Funded by Oxfam in Bangladesh"],
+    note: "When the river takes the land, what remains of the ancestors? A docu-fiction on climate displacement and the loss of ancestral ground.",
+    cover: { src: "images/ouroboros/02.jpg", shape: "classic" },
+    stills: [
+      { src: "images/ouroboros/01.jpg", shape: "classic", caption: "" },
+      { src: "images/ouroboros/02.jpg", shape: "classic", caption: "" },
+      { src: "images/ouroboros/03.jpg", shape: "wide",    caption: "" }
+    ]
+  },
+  {
+    id: "breeze",
+    bangla: "",
+    title: "Breeze of the Leafless Tree",
+    meta: ["2024", "Experimental narrative", "Director, editor"],
+    note: "Through still frames, the rooms of a university: political apathy, and the refuge people seek in faith.",
+    cover: { src: "images/breeze/02.jpg", shape: "wide" },
+    stills: [
+      { src: "images/breeze/01.jpg", shape: "wide", caption: "" },
+      { src: "images/breeze/02.jpg", shape: "wide", caption: "" },
+      { src: "images/breeze/03.jpg", shape: "wide", caption: "" }
+    ]
+  },
+  {
+    id: "antaral",
+    bangla: "অন্তরাল",
+    title: "Antaral",
+    meta: ["2021", "Short fiction", "Director, editor", "Best Script, IIUSFF Talent 2021", "Supported by Goethe-Institut Bangladesh"],
+    note: "Alienation, and a world seen slightly askew.",
+    cover: { src: "images/antaral/01.jpg", shape: "wide" },
+    stills: [
+      { src: "images/antaral/01.jpg", shape: "wide", caption: "" },
+      { src: "images/antaral/02.jpg", shape: "wide", caption: "" }
+    ]
+  }
+];
+/* ===================================================================== */
+
+const RATIO = { wide: "16 / 9", classic: "4 / 3", tall: "4 / 5", square: "1 / 1" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+/* An <img> that quietly turns into a blank canvas if the file isn't there yet */
+function picture(item, alt){
+  const ratio = RATIO[item.shape] || RATIO.wide;
+  return `<img class="pic" src="${esc(item.src)}" alt="${esc(alt)}" loading="lazy"
+           onerror="var t=this.closest('.tile');if(t)t.classList.add('blankcap');this.outerHTML='<span class=&quot;pic blank&quot; style=&quot;aspect-ratio:${ratio}&quot;></span>'">`;
+}
+function titleHTML(f){ return (f.bangla ? `<span class="bn" lang="bn">${esc(f.bangla)}</span>` : "") + esc(f.title); }
+
+/* ---- Films page: one tile per film ---- */
+$("film-grid").innerHTML = FILMS.map(f => `
+  <a class="tile" href="#film/${f.id}">
+    ${picture(f.cover, f.title)}
+    <figcaption>${f.bangla ? `<span class="bn" lang="bn">${esc(f.bangla)}</span>` : ""}<strong>${esc(f.title)}</strong><span>${esc(f.meta[0])}</span></figcaption>
+  </a>`).join("");
+
+/* ---- One film: its stills ---- */
+let current = null;
+function showFilm(f){
+  current = f;
+  const i = FILMS.indexOf(f);
+  $("album-title").innerHTML = titleHTML(f);
+  $("album-meta").innerHTML = f.meta.map(m => `<p class="meta">${esc(m)}</p>`).join("");
+  $("album-note").textContent = f.note;
+  $("still-grid").classList.toggle("cols-2", f.stills.length === 2);
+  $("still-grid").innerHTML = f.stills.map((s, n) => `
+    <button class="tile" type="button" data-n="${n}" aria-label="Open still ${n + 1} of ${f.stills.length}">
+      ${picture(s, s.caption || f.title + ", still " + (n + 1))}
+      ${s.caption ? `<figcaption><span>${esc(s.caption)}</span></figcaption>` : ""}
+    </button>`).join("");
+  const prev = FILMS[(i - 1 + FILMS.length) % FILMS.length], next = FILMS[(i + 1) % FILMS.length];
+  $("prev-film").href = "#film/" + prev.id; $("prev-film").textContent = "‹ " + prev.title;
+  $("next-film").href = "#film/" + next.id; $("next-film").textContent = next.title + " ›";
+  document.title = f.title + " · Shiblul Haque Shuvon";
+}
+$("still-grid").addEventListener("click", e => {
+  const b = e.target.closest(".tile"); if (b) openLightbox(+b.dataset.n, b);
+});
+
+/* ---- Simple routing: #film/<id> opens a film, anything else is home ---- */
+function route(){
+  const m = location.hash.match(/^#film\/(.+)$/);
+  const f = m && FILMS.find(x => x.id === m[1]);
+  if (f){
+    $("home").hidden = true; $("album").hidden = false; showFilm(f); window.scrollTo(0, 0);
+  } else {
+    const wasAlbum = !$("album").hidden;
+    $("album").hidden = true; $("home").hidden = false; document.title = "Shiblul Haque Shuvon";
+    if (wasAlbum && location.hash){ const t = document.querySelector(location.hash); t && t.scrollIntoView(); }
+  }
+}
+window.addEventListener("hashchange", route); route();
+
+/* ---- Lightbox ---- */
+let lbIndex = 0, lastFocus = null;
+function drawLightbox(){
+  const s = current.stills[lbIndex], ratio = RATIO[s.shape] || RATIO.wide;
+  $("lb-media").innerHTML = `<img src="${esc(s.full || s.src)}" alt="${esc(s.caption || current.title)}"
+     onerror="this.outerHTML='<span class=&quot;blank&quot; style=&quot;aspect-ratio:${ratio}&quot;></span>'">`;
+  $("lb-count").textContent = `${lbIndex + 1} / ${current.stills.length}`;
+  $("lb-cap").innerHTML = `<strong>${esc(current.title)}</strong>${s.caption ? "<br>" + esc(s.caption) : ""}`;
+}
+function openLightbox(n, from){
+  lbIndex = n; lastFocus = from; drawLightbox();
+  $("lightbox").hidden = false; document.body.classList.add("locked"); $("lb-close").focus();
+}
+function closeLightbox(){
+  $("lightbox").hidden = true; document.body.classList.remove("locked"); lastFocus && lastFocus.focus();
+}
+function step(d){ lbIndex = (lbIndex + d + current.stills.length) % current.stills.length; drawLightbox(); }
+$("lb-close").onclick = closeLightbox;
+$("lb-prev").onclick = () => step(-1);
+$("lb-next").onclick = () => step(1);
+$("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox" || e.target.classList.contains("lb-stage")) closeLightbox(); });
+document.addEventListener("keydown", e => {
+  if ($("lightbox").hidden) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+  if (e.key === "Tab"){ /* keep focus inside the lightbox */
+    const f = [$("lb-close"), $("lb-prev"), $("lb-next")], i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+});
+/* swipe on phones */
+let x0 = null;
+$("lightbox").addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+$("lightbox").addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); x0 = null; });
+</script>
 </body>
 </html>
