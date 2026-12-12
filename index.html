@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiblul Haque Shuvon — Filmmaker and film researcher</title>
+<meta name="description" content="Shiblul Haque Shuvon is a documentary filmmaker and film researcher from Bangladesh, working on slow cinema, film aesthetics and climate displacement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mist:#DCE1DD;      /* page: river fog */
+    --haze:#EDF0EC;      /* lighter fog, panels */
+    --riverbed:#26332F;  /* text: deep wet slate */
+    --silt:#5E665C;      /* secondary text */
+    --reed:#9AA294;      /* rules, quiet lines */
+    --marigold:#D9961A;  /* festival garlands; used rarely */
+    --measure:34rem;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--mist);color:var(--riverbed);
+    font-family:"Spectral",Georgia,serif;font-weight:300;
+    font-size:1.125rem;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bn{font-family:"Tiro Bangla","Spectral",serif;font-weight:400}
+  a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--reed)}
+  a:hover{text-decoration-color:var(--marigold)}
+  a:focus-visible{outline:2px solid var(--riverbed);outline-offset:4px;border-radius:2px}
+  .wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+
+  /* ---------- header ---------- */
+  header.top{position:absolute;inset:0 0 auto 0;z-index:3}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;padding-top:1.5rem;font-size:1rem}
+  header.top nav a{margin-left:1.5rem;text-decoration:none}
+  header.top nav a:hover{text-decoration:underline;text-decoration-color:var(--marigold)}
+  .home{text-decoration:none;font-weight:400}
+
+  /* ---------- hero: the fog ---------- */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+  .fog{position:absolute;inset:-20%;pointer-events:none}
+  .fog span{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;
+    background:radial-gradient(closest-side,#F7F8F5,rgba(247,248,245,0))}
+  .fog span:nth-child(1){width:70vw;height:40vh;left:5%;top:25%;animation:drift 38s ease-in-out infinite alternate}
+  .fog span:nth-child(2){width:60vw;height:35vh;left:40%;top:45%;animation:drift 46s ease-in-out infinite alternate-reverse}
+  .fog span:nth-child(3){width:50vw;height:30vh;left:15%;top:60%;animation:drift 54s ease-in-out infinite alternate}
+  .fog span:nth-child(4){width:80vw;height:30vh;left:-10%;top:10%;opacity:.5;animation:drift 62s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(8%)}}
+
+  /* single orchestrated moment: the mist lifts on load */
+  .veil{position:absolute;inset:0;background:var(--haze);z-index:2;animation:lift 3.2s ease-out .3s forwards;pointer-events:none}
+  @keyframes lift{to{opacity:0;visibility:hidden}}
+
+  .hero-text{position:relative;z-index:1;padding-bottom:12vh;width:100%}
+  .hero h1{
+    font-weight:300;letter-spacing:-.02em;line-height:.95;margin:0;
+    font-size:clamp(3.2rem,11vw,9.5rem);
+  }
+  .hero h1 .surname{display:block;padding-left:.9em;color:var(--silt)}
+  .hero p{max-width:30rem;margin:2rem 0 0;font-size:1.25rem;line-height:1.55}
+
+  /* ---------- sections ---------- */
+  section{padding:7rem 0}
+  section + section{border-top:1px solid var(--reed)}
+  h2{font-weight:300;font-style:italic;font-size:2.25rem;line-height:1.2;margin:0 0 3rem}
+  .measure{max-width:var(--measure)}
+
+  /* films: title on the left, facts on the right, like a credit card in a festival catalogue */
+  .film{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem 4rem;padding:3rem 0}
+  .film + .film{border-top:1px solid rgba(154,162,148,.5)}
+  .film h3{margin:0;font-weight:400;font-size:2rem;line-height:1.25}
+  .film h3 .bn{display:block;font-size:2.6rem;line-height:1.35}
+  .film h3 .en{display:block;font-style:italic;font-weight:300;font-size:1.35rem;color:var(--silt);margin-top:.3rem}
+  .film p{margin:0 0 1rem}
+  .facts{margin:1.5rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.25rem 1.25rem;font-size:1rem}
+  .facts dt{color:var(--silt)}
+  .facts dd{margin:0}
+  .status{display:inline-flex;align-items:center;gap:.5rem}
+  .status::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--marigold)}
+  .frame{grid-column:1 / -1;aspect-ratio:16/9;background:
+      linear-gradient(180deg,rgba(38,51,47,.0),rgba(38,51,47,.18)),
+      radial-gradient(120% 80% at 30% 40%,#F4F6F2,#C9CFC8 70%);
+    display:flex;align-items:flex-end;padding:1.25rem;color:var(--silt);font-size:.95rem;font-style:italic}
+  .frame iframe,.frame img{width:100%;height:100%;border:0;object-fit:cover;display:block}
+  .frame.filled{padding:0}
+
+  /* research */
+  .research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 4rem}
+  .research blockquote{margin:0;font-size:1.6rem;line-height:1.4;font-style:italic;font-weight:300}
+  .research blockquote cite{display:block;margin-top:1rem;font-size:1rem;font-style:normal;color:var(--silt)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 4rem}
+  .about h3{font-weight:400;font-size:1.15rem;margin:0 0 .75rem}
+  .about ul{list-style:none;padding:0;margin:0 0 2.25rem}
+  .about li{padding:.35rem 0}
+  .about li span{color:var(--silt)}
+
+  /* contact */
+  .contact{background:var(--riverbed);color:var(--haze);border-top:none}
+  .contact h2{color:var(--haze)}
+  .contact a{text-decoration-color:rgba(237,240,236,.4)}
+  .contact a:hover{text-decoration-color:var(--marigold)}
+  .contact a:focus-visible{outline-color:var(--haze)}
+  .contact .big{font-size:clamp(1.5rem,4vw,2.6rem);font-weight:300;margin:0 0 2.5rem;word-break:break-word}
+  .contact ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem 2rem;font-size:1.05rem}
+  footer{background:var(--riverbed);color:var(--reed);font-size:.9rem;padding:0 0 2.5rem}
+
+  @media (max-width:760px){
+    body{font-size:1.0625rem}
+    header.top nav a{margin-left:1rem}
+    .film,.research,.about{grid-template-columns:1fr}
+    .hero h1 .surname{padding-left:.4em}
+    section{padding:5rem 0}
+  }
+  @media (max-width:420px){ header.top nav a:nth-child(3){display:none} }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .fog span{animation:none}
+    .veil{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#">Shuvon</a>
+    <nav aria-label="Main">
+      <a href="#films">Films</a>
+      <a href="#research">Research</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Introduction" style="padding:0;border:0">
+    <div class="fog" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap hero-text">
+      <h1>Shiblul Haque <span class="surname">Shuvon</span></h1>
+      <p>Documentary filmmaker and film researcher from Bangladesh. I make slow, patient films about people who keep living where they are told they cannot stay.</p>
+    </div>
+  </section>
+
+  <!-- ================= FILMS ================= -->
+  <section id="films">
+    <div class="wrap">
+      <h2>Films</h2>
+
+      <article class="film">
+        <div>
+          <h3><span class="bn" lang="bn">কুয়াশায় ঢাকের শব্দ</span><span class="en">Drumbeats in the Mist</span></h3>
+          <dl class="facts">
+            <dt>Status</dt><dd><span class="status">In production</span></dd>
+            <dt>Runtime</dt><dd>50–60 minutes (expected)</dd>
+            <dt>Format</dt><dd>Feature documentary, Bangla</dd>
+            <dt>Production</dt><dd>Facecard Production</dd>
+          </dl>
+        </div>
+        <div>
+          <p>A Harijan colony of some sixty people lives on hospital land in Bangladesh. When an eviction notice arrives, one family joins the protest, and their days go on anyway: work, festivals, drums, small joys.</p>
+          <p>The film stays with that ongoing life rather than with suffering. It watches how a community keeps its rhythm while the ground under it is being taken away.</p>
+        </div>
+        <!-- To show a still: replace the text below with <img src="images/drumbeats.jpg" alt="Describe the image"> and add class="filled" to this div.
+             To show a trailer: replace it with your Vimeo/YouTube embed <iframe ...></iframe> and add class="filled". -->
+        <div class="frame">Still from the film to come</div>
+      </article>
+
+      <article class="film">
+        <div>
+          <h3>[Title of your short documentary]</h3>
+          <dl class="facts">
+            <dt>Status</dt><dd>Completed, 2026</dd>
+            <dt>Runtime</dt><dd>14 min 30 s</dd>
+            <dt>Format</dt><dd>Short documentary</dd>
+          </dl>
+        </div>
+        <div>
+          <p>[Two or three sentences about the film: who or what it follows, where it was shot, and what it is really about.]</p>
+          <p>[Festival selections can go here once they come in.]</p>
+        </div>
+        <div class="frame">Trailer or still to come</div>
+      </article>
+
+      <article class="film">
+        <div>
+          <h3><span class="bn" lang="bn">সাদা জামা</span><span class="en">White Dress</span></h3>
+          <dl class="facts">
+            <dt>Status</dt><dd>Screenplay in development</dd>
+            <dt>Format</dt><dd>Fiction feature, Bangla</dd>
+            <dt>Setting</dt><dd>Dhaka</dd>
+          </dl>
+        </div>
+        <div>
+          <p>[A short logline for the story, one or two sentences.]</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section id="research">
+    <div class="wrap">
+      <h2>Research</h2>
+      <div class="research">
+        <blockquote>
+          Duration after Disaster: slow cinema and climate displacement in Bangladesh and the Philippines
+          <cite>Current research project</cite>
+        </blockquote>
+        <div class="measure">
+          <p>My research asks what long takes, dead time and unhurried observation can do that faster images cannot, especially when a film is about loss of land, home and climate.</p>
+          <p>I work on film aesthetics more broadly: on duration, landscape and the image of nature in cinema, with a long attachment to the films of Terrence Malick.</p>
+          <p>I come to film from the humanities, and I make films as a way of thinking alongside the writing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="about">
+        <div class="measure">
+          <p>I am Shiblul Haque Shuvon, a filmmaker and researcher from Bangladesh. I make documentaries with Facecard Production, mostly on small cameras and with small crews, staying with people for a long time.</p>
+          <p>[Add a sentence or two about where you are now and what you are looking for, such as graduate study, collaborators or festival partners.]</p>
+          <p><a href="cv.pdf">Download my CV (PDF)</a></p>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>MA, [Department], Jahangirnagar University</li>
+            <li>BA, [Department], Jahangirnagar University</li>
+          </ul>
+          <h3>Languages</h3>
+          <ul>
+            <li>Bengali <span>native</span></li>
+            <li>English <span>fluent (IELTS 7.5)</span></li>
+            <li>Hindi <span>strong speaking and listening</span></li>
+            <li>Persian <span>elementary</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="big"><a href="mailto:shhuvon@yahoo.com">shhuvon@yahoo.com</a></p>
+      <ul>
+        <!-- Replace # with your real profile links, or delete the ones you don't use -->
+        <li><a href="#">Vimeo</a></li>
+        <li><a href="#">Letterboxd</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Shiblul Haque Shuvon</div>
+</footer>
+
+</body>
+</html>
