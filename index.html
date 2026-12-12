@@ -45,7 +45,6 @@
     --gap:1.25rem;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
   body{margin:0;background:var(--wall);color:var(--graphite);
     font-family:"Spectral",Georgia,serif;font-weight:300;font-size:1.0625rem;line-height:1.75;
     -webkit-font-smoothing:antialiased}
@@ -60,7 +59,7 @@
 
   /* ---------- first wall: a film still, the name and the motto ---------- */
   /* The still (Ouroboros Wave) fills the screen; the words sit in its pale sky. */
-  .wall{position:relative;min-height:100vh;min-height:100svh;margin:0 calc(-1 * var(--pad));
+  .wall{position:relative;height:100vh;height:100svh;min-height:30rem;margin:0 calc(-1 * var(--pad));
     padding:2rem var(--pad);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:#D9D4C4}
   .wall-still{position:absolute;inset:0;
     background:linear-gradient(to bottom,rgba(240,238,230,.88) 0,rgba(240,238,230,.55) 9rem,rgba(240,238,230,0) 16rem),
@@ -112,7 +111,11 @@
 
   /* ---------- album (one film) ---------- */
   .album{padding:2rem 0 4rem;min-height:100vh}
-  .album-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:6rem}
+  .album-top{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem 2rem;flex-wrap:wrap;margin-bottom:6rem}
+  .album-top .name a{border:0}
+  .sub-nav .index a[aria-current="page"]{color:var(--pencil);border-bottom-color:currentColor}
+  .page-view .room{margin:0 0 4rem auto;margin-right:8vw}
+  .page-view .other-films{margin-top:7rem}
   .album-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem 4rem;margin-bottom:4rem;align-items:end}
   .album-head h2{margin:0;font-weight:200;font-style:italic;line-height:1.05;font-size:clamp(2.2rem,6vw,4.5rem);letter-spacing:-.01em}
   .album-head h2 .bn{display:block;font-style:normal;font-size:.6em;line-height:1.5;margin-bottom:.3rem}
@@ -189,13 +192,12 @@
     .motto{padding-left:0}
     .index{gap:.15rem 1rem}
     .album-head{grid-template-columns:1fr}
-    .room{margin:0 0 6rem}
+    .room,.page-view .room{margin:0 0 6rem}
     .tile figcaption{opacity:1}
     .lb-prev,.lb-next{top:auto;bottom:-3rem;transform:none}
   }
   @media (hover:none){ .tile figcaption{opacity:1} }
   @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
     .motto p,.motto span,.wall-still{animation:none;opacity:1;transform:none}
     .tile .pic,a,.tile figcaption{transition:none}
   }
@@ -227,10 +229,15 @@
       </div>
       <p class="still-credit"><a href="#film/ouroboros">Ouroboros Wave</a></p>
     </header>
+  </div>
 
-    <main>
-      <section class="films" id="films" aria-label="Films">
-        <h2 class="section-name">Films</h2>
+  <!-- ================= FILMS (its own page) ================= -->
+  <section class="page-view" id="page-films" hidden>
+    <div class="album-top">
+      <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
+      <nav class="sub-nav" aria-label="Main"></nav>
+    </div>
+        <h2 class="page-title">Films</h2>
         <div class="masonry" id="film-grid"></div>
 
         <div class="other-films">
@@ -243,11 +250,17 @@
             <li><em>Sukumar</em><span>2019. Documentary. The rhythm and life of the poet Sukumar Barua. Premiered at Dhaka Lit Fest, 2019.</span></li>
           </ul>
         </div>
-      </section>
+  </section>
 
-      <section class="room about" id="about">
-        <h2>About</h2>
-        <p>I am a filmmaker from Bangladesh, a country of rivers that keep changing their minds. I make documentaries, docu-fictions and experimental films about people who are told to leave and somehow stay, often with them playing themselves. I hold the frame still and let time pass inside it.</p>
+  <!-- ================= ABOUT ================= -->
+  <section class="page-view" id="page-about" hidden>
+    <div class="album-top">
+      <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
+      <nav class="sub-nav" aria-label="Main"></nav>
+    </div>
+    <h2 class="page-title">About</h2>
+    <div class="room">
+      <p>I am a filmmaker from Bangladesh, a country of rivers that keep changing their minds. I make documentaries, docu-fictions and experimental films about people who are told to leave and somehow stay, often with them playing themselves. I hold the frame still and let time pass inside it.</p>
         <p>My films have been supported by Oxfam in Bangladesh and Goethe-Institut Bangladesh. I run Shabdakalpadruma, a small house for experimental film, and Fieldnotes, a home for documentaries from the margins. Einmal ist keinmal: what happens once might as well not have happened. I film to prove it wrong.</p>
 
         <h3>Education</h3>
@@ -256,11 +269,18 @@
           <li><strong>BA, Comparative Literature and Culture</strong>Jahangirnagar University.</li>
         </ul>
         <p><a href="cv.pdf">CV</a></p>
-      </section>
+    </div>
+  </section>
 
-      <section class="room" id="research">
-        <h2>Research</h2>
-        <h3>Publication</h3>
+  <!-- ================= RESEARCH ================= -->
+  <section class="page-view" id="page-research" hidden>
+    <div class="album-top">
+      <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
+      <nav class="sub-nav" aria-label="Main"></nav>
+    </div>
+    <h2 class="page-title">Research</h2>
+    <div class="room">
+      <h3>Publication</h3>
         <ul class="entries">
           <li>Shuvon, Shiblul Haque. 2024. “Opposing Commodification and Accommodating the Commoner in Film: Kamar Ahmed Simon’s <em>Are You Listening!</em> (<em>Shunte Ki Pao!</em>).” <em>Jahangirnagar University Journal of Journalism and Media</em> 5 (1). In Bangla. <a href="https://doi.org/10.59185/jjm.v5i1.21">doi.org/10.59185/jjm.v5i1.21</a></li>
         </ul>
@@ -270,11 +290,18 @@
           <li>“The Outsider’s Dispassion: A Comparative Study of Meursault in <em>The Stranger</em> and Mustafa Saeed in <em>Season of Migration to the North</em>.” ICLA Congress, Seoul, 2025.</li>
           <li>“Opposing Commodification and Accommodating the Commoner in Film: Kamar Ahmed Simon’s <em>Are You Listening!</em>” National Conference on Journalism, Media and Communication, Jahangirnagar University, 2023. In Bangla.</li>
         </ul>
-      </section>
+    </div>
+  </section>
 
-      <section class="room" id="contact">
-        <h2>Contact</h2>
-        <ul>
+  <!-- ================= CONTACT ================= -->
+  <section class="page-view" id="page-contact" hidden>
+    <div class="album-top">
+      <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
+      <nav class="sub-nav" aria-label="Main"></nav>
+    </div>
+    <h2 class="page-title">Contact</h2>
+    <div class="room">
+      <ul>
           <li><a href="mailto:shhuvon@yahoo.com">shhuvon@yahoo.com</a></li>
           <li><a href="tel:+8801927047976">+880 1927 047976</a></li>
         </ul>
@@ -282,15 +309,14 @@
           <li><a href="https://youtube.com/@FieldnotesbyShuvon">Fieldnotes on YouTube</a></li>
           <li><a href="https://facebook.com/fieldnotesbyshuvon">Fieldnotes on Facebook</a></li>
         </ul>
-      </section>
-    </main>
-  </div>
+    </div>
+  </section>
 
   <!-- ================= ONE FILM (filled in by the script) ================= -->
   <section class="album" id="album" hidden aria-live="polite">
     <div class="album-top">
-      <p class="name"><a href="#films">Shiblul Haque Shuvon</a></p>
-      <a href="#films">All films</a>
+      <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
+      <nav class="sub-nav" aria-label="Main"></nav>
     </div>
     <div class="album-head">
       <h2 id="album-title"></h2>
@@ -302,6 +328,7 @@
     <div class="masonry" id="still-grid"></div>
     <nav class="album-nav" aria-label="Other films">
       <a id="prev-film" href="#"></a>
+      <a href="#films">All films</a>
       <a id="next-film" href="#"></a>
     </nav>
   </section>
@@ -310,7 +337,7 @@
   <section class="page-view" id="page-lamps" hidden>
     <div class="album-top">
       <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
-      <a href="#">Home</a>
+      <nav class="sub-nav" aria-label="Main"></nav>
     </div>
     <h2 class="page-title">The Lamps I Walk By</h2>
     <div class="people">
@@ -350,7 +377,7 @@
   <section class="page-view" id="page-returns" hidden>
     <div class="album-top">
       <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
-      <a href="#">Home</a>
+      <nav class="sub-nav" aria-label="Main"></nav>
     </div>
     <h2 class="page-title">Films I Return To</h2>
     <div class="people">
@@ -520,24 +547,38 @@ $("still-grid").addEventListener("click", e => {
   const b = e.target.closest(".tile"); if (b) openLightbox(+b.dataset.n, b);
 });
 
-/* ---- Simple routing: #film/<id> opens a film, anything else is home ---- */
-const PAGES = { "#lamps": ["page-lamps", "The Lamps I Walk By"], "#returns": ["page-returns", "Films I Return To"] };
+/* ---- Simple routing: every menu item opens its own page ---- */
+const PAGES = {
+  "#films":    ["page-films",    "Films"],
+  "#about":    ["page-about",    "About"],
+  "#research": ["page-research", "Research"],
+  "#lamps":    ["page-lamps",    "The Lamps I Walk By"],
+  "#returns":  ["page-returns",  "Films I Return To"],
+  "#contact":  ["page-contact",  "Contact"]
+};
+/* the same menu at the top of every page, with the current page marked */
+const MENU = document.querySelector(".wall .index");
+document.querySelectorAll(".sub-nav").forEach(n => n.appendChild(MENU.cloneNode(true)));
+function markMenu(hash){
+  document.querySelectorAll(".sub-nav a").forEach(a => {
+    if (a.getAttribute("href") === hash) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
 function route(){
   const m = location.hash.match(/^#film\/(.+)$/);
   const f = m && FILMS.find(x => x.id === m[1]);
   const pg = PAGES[location.hash];
-  const wasAway = !$("album").hidden || Object.values(PAGES).some(([id]) => !$(id).hidden);
   $("album").hidden = true; Object.values(PAGES).forEach(([id]) => $(id).hidden = true);
+  $("home").hidden = !!(f || pg);
   if (f){
-    $("home").hidden = true; $("album").hidden = false; showFilm(f); window.scrollTo(0, 0);
+    $("album").hidden = false; showFilm(f); markMenu("#films");
   } else if (pg){
-    $("home").hidden = true; $(pg[0]).hidden = false;
-    document.title = pg[1] + " · Shiblul Haque Shuvon"; window.scrollTo(0, 0);
+    $(pg[0]).hidden = false; markMenu(location.hash);
+    document.title = pg[1] + " · Shiblul Haque Shuvon";
   } else {
-    $("home").hidden = false; document.title = "Shiblul Haque Shuvon";
-    const t = location.hash.length > 1 && document.querySelector(location.hash);
-    if (t) t.scrollIntoView(); else if (wasAway) window.scrollTo(0, 0);
+    document.title = "Shiblul Haque Shuvon";
   }
+  window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route); route();
 
