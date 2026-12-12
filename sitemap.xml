@@ -1,8 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://shhuvon.github.io/</loc>
     <lastmod>2026-12-13</lastmod>
+    <image:image><image:loc>https://shhuvon.github.io/images/antaral/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/antaral/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/books/brothers-karamazov.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/books/the-prophet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/breeze/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/breeze/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/breeze/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/drumbeats/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/drumbeats/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/drumbeats/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/drumbeats/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/drumbeats/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/drumbeats/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/drumbeats/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/lamps/dostoevsky.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/lamps/marx.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/lamps/sagan.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/lamps/tagore.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/ouroboros/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/ouroboros/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/ouroboros/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/returns/interstellar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/returns/new-world.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/returns/qatsi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shhuvon.github.io/images/returns/tree-of-life.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://shhuvon.github.io/cv.pdf</loc>
