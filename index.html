@@ -76,7 +76,8 @@
     { "@type": "Movie", "name": "Beyond Binary", "dateCreated": "2023", "genre": "Documentary", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/beyond/poster.jpg", "url": "https://shhuvon.github.io/#film/beyond" },
     { "@type": "Movie", "name": "Antaral", "alternateName": "অন্তরাল", "dateCreated": "2021", "genre": "Short fiction", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/antaral/01.jpg", "url": "https://shhuvon.github.io/#film/antaral", "sameAs": "https://www.youtube.com/watch?v=3TNvTzUo7qU" },
     { "@type": "Movie", "name": "Sukumar", "dateCreated": "2019", "genre": "Documentary", "about": { "@type": "Person", "name": "Sukumar Barua" }, "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/sukumar/01.jpg", "url": "https://shhuvon.github.io/#film/sukumar", "sameAs": "https://www.youtube.com/watch?v=kzgkdFJYxbY" },
-    { "@type": "Movie", "name": "Between Up and Down", "dateCreated": "2023", "genre": "Documentary", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "url": "https://youtu.be/3GqpiYJQjuE", "sameAs": "https://www.youtube.com/watch?v=3GqpiYJQjuE" }
+    { "@type": "Movie", "name": "Between Up and Down", "alternateName": "ওঠা নামার মাঝে", "dateCreated": "2023", "genre": "Documentary", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/between/poster.jpg", "url": "https://shhuvon.github.io/#film/between", "sameAs": "https://www.youtube.com/watch?v=3GqpiYJQjuE" },
+    { "@type": "Movie", "name": "Ejaculation", "dateCreated": "2024", "genre": "Video art", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/ejaculation/poster.jpg", "url": "https://shhuvon.github.io/#film/ejaculation" }
   ]
 }
 </script>
@@ -311,8 +312,6 @@
           <h3 class="section-name">Other films</h3>
           <ul>
             <li><em>Sleepless Kiss</em><span>2024. An auto-ethnographic short: motherhood, and the wish to keep studying.</span></li>
-            <li><em>Ejaculation</em><span>2024. Video art. Voyeurism set against mediated violence.</span></li>
-            <li><em><a href="https://youtu.be/3GqpiYJQjuE" target="_blank" rel="noopener">Between Up and Down</a></em><span>2023. Documentary. After the floods in Jamalpur. <a href="https://youtu.be/3GqpiYJQjuE" target="_blank" rel="noopener">Watch on YouTube</a></span></li>
           </ul>
         </div>
   </section>
@@ -597,7 +596,8 @@ const FILMS = [
     stills: [
       { src: "images/ouroboros/01.jpg", shape: "classic", caption: "" },
       { src: "images/ouroboros/02.jpg", shape: "classic", caption: "" },
-      { src: "images/ouroboros/03.jpg", shape: "wide",    caption: "" }
+      { src: "images/ouroboros/03.jpg", shape: "wide",    caption: "" },
+      { src: "images/ouroboros/poster.jpg", shape: "tall", caption: "Poster" }
     ]
   },
   {
@@ -610,7 +610,19 @@ const FILMS = [
     stills: [
       { src: "images/breeze/01.jpg", shape: "wide", caption: "" },
       { src: "images/breeze/02.jpg", shape: "wide", caption: "" },
-      { src: "images/breeze/03.jpg", shape: "wide", caption: "" }
+      { src: "images/breeze/03.jpg", shape: "wide", caption: "" },
+      { src: "images/breeze/poster.jpg", shape: "tall", caption: "Poster" }
+    ]
+  },
+  {
+    id: "ejaculation",
+    bangla: "",
+    title: "Ejaculation",
+    meta: ["2024", "Video art", "Writing, editing, direction"],
+    note: "Voyeurism set against mediated violence: the gaze that watches, and what it refuses to see.",
+    cover: { src: "images/ejaculation/poster.jpg", shape: "tall" },
+    stills: [
+      { src: "images/ejaculation/poster.jpg", shape: "tall", caption: "Poster" }
     ]
   },
   {
@@ -625,6 +637,18 @@ const FILMS = [
     ]
   },
   {
+    id: "between",
+    bangla: "ওঠা নামার মাঝে",
+    title: "Between Up and Down",
+    meta: ["2023", "Documentary", "Editing, direction"],
+    note: "After the floods in Jamalpur: the water rises, the water falls, and people go on living in between.",
+    youtube: "3GqpiYJQjuE",
+    cover: { src: "images/between/poster.jpg", shape: "tall" },
+    stills: [
+      { src: "images/between/poster.jpg", shape: "tall", caption: "Poster" }
+    ]
+  },
+  {
     id: "antaral",
     bangla: "অন্তরাল",
     title: "Antaral",
@@ -634,7 +658,8 @@ const FILMS = [
     cover: { src: "images/antaral/01.jpg", shape: "wide" },
     stills: [
       { src: "images/antaral/01.jpg", shape: "wide", caption: "" },
-      { src: "images/antaral/02.jpg", shape: "wide", caption: "" }
+      { src: "images/antaral/02.jpg", shape: "wide", caption: "" },
+      { src: "images/antaral/poster.jpg", shape: "tall", caption: "Poster" }
     ]
   },
   {
