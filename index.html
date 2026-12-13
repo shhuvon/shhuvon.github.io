@@ -269,6 +269,22 @@
     .motto p,.motto span,.wall-still{animation:none;opacity:1;transform:none}
     .tile .pic,a,.tile figcaption{transition:none}
   }
+  /* ---------- Madalasa's lullaby: one line on the cover, the whole verse on a paper veil ---------- */
+  .whisper{margin-top:16vh;max-width:30rem;opacity:0;animation:dry 2s ease-out 4.4s forwards}
+  .whisper p{margin:0;font-style:italic;font-size:1.15rem;color:#3d3a33}
+  .whisper button{margin-top:.6rem;padding:0;background:none;border:0;border-bottom:1px solid currentColor;
+    font:inherit;font-size:.85rem;color:#5E5B52;cursor:pointer;transition:color .3s}
+  .whisper button:hover{color:var(--ultramarine)}
+  .veil{position:fixed;inset:0;z-index:60;background:#F4F2EC;overflow:auto;padding:12vh var(--pad) 10vh;
+    display:flex;justify-content:center;animation:dry .6s ease-out}
+  .veil-inner{max-width:30rem;width:100%}
+  .veil h2{font-weight:200;font-style:italic;font-size:clamp(2rem,5vw,2.6rem);margin:0 0 .3rem;line-height:1.15}
+  .veil .src{color:var(--pencil);font-style:italic;margin:0 0 3rem}
+  .veil .st{font-size:1.1rem;line-height:1.75;margin:0 0 2rem;text-align:justify;text-align-last:left}
+  .veil-close{position:fixed;top:1.5rem;right:var(--pad);background:none;border:0;font:inherit;font-size:2rem;line-height:1;
+    color:var(--graphite);cursor:pointer;padding:.25rem .5rem}
+  @media (max-width:560px){ .whisper{margin-top:10vh} }
+  @media (prefers-reduced-motion:reduce){ .whisper,.veil{animation:none;opacity:1} }
 </style>
 </head>
 <body>
@@ -296,9 +312,25 @@
       <div class="motto">
         <p lang="de">Einmal ist keinmal.</p>
         <span>Once is never.</span>
+        <div class="whisper">
+          <p>You are pure, my child; you have no name.</p>
+          <button type="button" id="veil-open" aria-haspopup="dialog">read the lullaby · Mārkaṇḍeya Purāṇa</button>
+        </div>
       </div>
       <p class="still-credit"><a href="#pauses/half-lit-rooms">Half-Lit Rooms</a></p>
     </header>
+    <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="veil-title" hidden>
+      <button type="button" class="veil-close" id="veil-close" aria-label="Close">×</button>
+      <div class="veil-inner">
+        <h2 id="veil-title">Madālasā’s Lullaby</h2>
+        <p class="src">(from the Mārkaṇḍeya Purāṇa)</p>
+        <p class="st">You are pure, my child; you have no name.<br>The name you carry was only just made up for you.<br>This body of five elements isn’t yours, and you aren’t its.<br>So why are you crying?</p>
+        <p class="st">It isn’t you who cries. The sound simply rises<br>in the body of the king’s son.<br>The qualities people see in you belong to the elements;<br>they play in the senses, not in you.</p>
+        <p class="st">When the body’s elements grow weak,<br>food and water fill them again, and so the body grows.<br>But you neither grow nor waste away.</p>
+        <p class="st">This body is a garment, wearing thin day by day.<br>Don’t be deceived by it.<br>Good deeds and bad, pride and delusion,<br>have fastened this jacket on you.</p>
+        <p class="st">Some you call “father”, some “son”,<br>some “mother”, some “beloved”,<br>some “mine” and some “not mine”.<br>Don’t make much of this crowd of beings.</p>
+      </div>
+    </div>
   </div>
 
   <!-- ================= FILMS (its own page) ================= -->
@@ -929,6 +961,14 @@ document.addEventListener("keydown", e => {
 let x0 = null;
 $("lightbox").addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
 $("lightbox").addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); x0 = null; });
+/* Madalasa's lullaby veil */
+const openVeil = () => { $("veil").hidden = false; document.body.classList.add("locked"); $("veil").scrollTop = 0; $("veil-close").focus(); };
+const closeVeil = () => { $("veil").hidden = true; document.body.classList.remove("locked"); $("veil-open").focus(); };
+$("veil-open").onclick = openVeil;
+$("veil-close").onclick = closeVeil;
+$("veil").addEventListener("click", e => { if (e.target.id === "veil") closeVeil(); });
+document.addEventListener("keydown", e => { if (!$("veil").hidden && e.key === "Escape") closeVeil(); });
+window.addEventListener("hashchange", () => { if (!$("veil").hidden) closeVeil(); });
 </script>
 </body>
 </html>
