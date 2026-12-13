@@ -73,6 +73,7 @@
     { "@type": "Movie", "name": "Drumbeats in the Mist", "alternateName": "কুয়াশায় ঢাকের শব্দ", "genre": "Documentary", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/drumbeats/01.jpg", "url": "https://shhuvon.github.io/#film/drumbeats" },
     { "@type": "Movie", "name": "Ouroboros Wave", "dateCreated": "2025", "genre": "Docu-fiction", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/ouroboros/02.jpg", "url": "https://shhuvon.github.io/#film/ouroboros" },
     { "@type": "Movie", "name": "Breeze of the Leafless Tree", "dateCreated": "2024", "genre": "Experimental", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/breeze/02.jpg", "url": "https://shhuvon.github.io/#film/breeze" },
+    { "@type": "Movie", "name": "Beyond Binary", "dateCreated": "2023", "genre": "Documentary", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/beyond/poster.jpg", "url": "https://shhuvon.github.io/#film/beyond" },
     { "@type": "Movie", "name": "Antaral", "alternateName": "অন্তরাল", "dateCreated": "2021", "genre": "Short fiction", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/antaral/01.jpg", "url": "https://shhuvon.github.io/#film/antaral", "sameAs": "https://www.youtube.com/watch?v=3TNvTzUo7qU" },
     { "@type": "Movie", "name": "Sukumar", "dateCreated": "2019", "genre": "Documentary", "about": { "@type": "Person", "name": "Sukumar Barua" }, "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/sukumar/01.jpg", "url": "https://shhuvon.github.io/#film/sukumar", "sameAs": "https://www.youtube.com/watch?v=kzgkdFJYxbY" },
     { "@type": "Movie", "name": "Between Up and Down", "dateCreated": "2023", "genre": "Documentary", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "url": "https://youtu.be/3GqpiYJQjuE", "sameAs": "https://www.youtube.com/watch?v=3GqpiYJQjuE" }
@@ -240,6 +241,7 @@
     .page-title{margin-bottom:4rem}
   }
   .masonry.cols-2{column-count:2}
+  .masonry.cols-1{column-count:1;max-width:30rem}
   @media (max-width:900px){ .masonry{column-count:2} }
   @media (max-width:560px){
     .masonry,.masonry.cols-2{column-count:1}
@@ -300,7 +302,6 @@
           <ul>
             <li><em>Sleepless Kiss</em><span>2024. An auto-ethnographic short: motherhood, and the wish to keep studying.</span></li>
             <li><em>Ejaculation</em><span>2024. Video art. Voyeurism set against mediated violence.</span></li>
-            <li><em>Beyond Binary</em><span>2023. Documentary. The Mandi matrilineal system meets a patriarchal Bengali world. Liberation Docfest, 2024.</span></li>
             <li><em><a href="https://youtu.be/3GqpiYJQjuE" target="_blank" rel="noopener">Between Up and Down</a></em><span>2023. Documentary. After the floods in Jamalpur. <a href="https://youtu.be/3GqpiYJQjuE" target="_blank" rel="noopener">Watch on YouTube</a></span></li>
           </ul>
         </div>
@@ -574,6 +575,17 @@ const FILMS = [
     ]
   },
   {
+    id: "beyond",
+    bangla: "",
+    title: "Beyond Binary",
+    meta: ["2023", "Documentary", "Writing, editing, direction", "Liberation Docfest, 2024"],
+    note: "The matrilineal world of the Mandi people meets a patriarchal Bengali one, and asks what lies between and beyond them.",
+    cover: { src: "images/beyond/poster.jpg", shape: "tall" },
+    stills: [
+      { src: "images/beyond/poster.jpg", shape: "tall", caption: "Poster" }
+    ]
+  },
+  {
     id: "antaral",
     bangla: "অন্তরাল",
     title: "Antaral",
@@ -632,6 +644,7 @@ function showFilm(f){
   $("album-note").innerHTML = esc(f.note) + (f.youtube ? ` <a href="https://youtu.be/${esc(f.youtube)}" target="_blank" rel="noopener">Watch on YouTube</a>` : "");
   $("album-video").innerHTML = f.youtube ? `<div class="film-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(f.youtube)}?rel=0" title="${esc(f.title)}, the film" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : "";
   $("still-grid").classList.toggle("cols-2", f.stills.length === 2);
+  $("still-grid").classList.toggle("cols-1", f.stills.length === 1);
   $("still-grid").innerHTML = f.stills.map((s, n) => `
     <button class="tile" type="button" data-n="${n}" aria-label="Open still ${n + 1} of ${f.stills.length}">
       ${picture(s, s.caption || f.title + ", still " + (n + 1))}
