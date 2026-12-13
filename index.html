@@ -58,7 +58,7 @@
       "hasOccupation": { "@type": "Occupation", "name": "Film director" },
       "nationality": { "@type": "Country", "name": "Bangladesh" },
       "url": "https://shhuvon.github.io/",
-      "image": "https://shhuvon.github.io/images/hero.jpg",
+      "image": "https://shhuvon.github.io/images/portrait.jpg",
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "Jahangirnagar University" },
       "knowsAbout": ["Documentary film", "Docu-fiction", "Experimental film", "Comparative literature", "Film studies"],
       "founder": [
@@ -242,6 +242,12 @@
   }
   .masonry.cols-2{column-count:2}
   #collection-grid figcaption{opacity:1}
+  .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,31rem);gap:3rem 5rem;align-items:start;margin-right:8vw}
+  .about-grid .room{margin:0}
+  .about-photo{margin:0;max-width:26rem;width:100%}
+  .about-photo .tile{margin:0}
+  .about-photo .tile:hover .pic{transform:scale(.97)}
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;margin-right:0} .about-photo{max-width:20rem} }
   .collection-note{color:var(--pencil);font-style:italic;margin:-3rem 0 4rem;max-width:30rem;text-align:justify}
   .masonry.cols-1{column-count:1;max-width:30rem}
   @media (max-width:900px){ .masonry{column-count:2} }
@@ -339,16 +345,23 @@
       <nav class="sub-nav" aria-label="Main"></nav>
     </div>
     <h2 class="page-title">About</h2>
+    <div class="about-grid">
+      <figure class="about-photo">
+        <button class="tile" type="button" id="portrait-btn" aria-label="Open portrait of Shiblul Haque Shuvon">
+          <img class="pic" src="images/portrait.jpg" alt="Portrait of Shiblul Haque Shuvon" loading="lazy">
+        </button>
+      </figure>
     <div class="room">
-      <p>I am a filmmaker from Bangladesh, a country of rivers that keep changing their minds. I make documentaries, docu-fictions and experimental films about people who are told to leave and somehow stay, often with them playing themselves. I hold the frame still and let time pass inside it.</p>
-        <p>My films have been supported by Oxfam in Bangladesh and Goethe-Institut Bangladesh. I run Fieldnotes, a home for documentaries from the margins. Einmal ist keinmal: what happens once might as well not have happened. I film to prove it wrong.</p>
-
-        <h3>Education</h3>
-        <ul class="entries">
-          <li><strong>MA, Comparative Literature and Culture</strong>Jahangirnagar University. Dissertation: <em>A Sartrean Reading of the Films of Theo Angelopoulos and Buddhadeb Dasgupta: A Comparative Study</em>.</li>
-          <li><strong>BA, Comparative Literature and Culture</strong>Jahangirnagar University.</li>
-        </ul>
-        <p><a href="cv.pdf">CV</a></p>
+        <p>I am a filmmaker from Bangladesh, a country of rivers that keep changing their minds. I make documentaries, docu-fictions and experimental films about people who are told to leave and somehow stay, often with them playing themselves. I hold the frame still and let time pass inside it.</p>
+          <p>My films have been supported by Oxfam in Bangladesh and Goethe-Institut Bangladesh. I run Fieldnotes, a home for documentaries from the margins. Einmal ist keinmal: what happens once might as well not have happened. I film to prove it wrong.</p>
+  
+          <h3>Education</h3>
+          <ul class="entries">
+            <li><strong>MA, Comparative Literature and Culture</strong>Jahangirnagar University. Dissertation: <em>A Sartrean Reading of the Films of Theo Angelopoulos and Buddhadeb Dasgupta: A Comparative Study</em>.</li>
+            <li><strong>BA, Comparative Literature and Culture</strong>Jahangirnagar University.</li>
+          </ul>
+          <p><a href="cv.pdf">CV</a></p>
+      </div>
     </div>
   </section>
 
@@ -752,6 +765,10 @@ function showCollection(c){
 $("photo-grid").addEventListener("click", e => {
   const b = e.target.closest(".tile"); if (b){ current = currentSet; openLightbox(+b.dataset.n, b); }
 });
+
+/* ---- About: the portrait opens full-screen too ---- */
+const PORTRAIT = { title: "Shiblul Haque Shuvon", stills: [{ src: "images/portrait.jpg", shape: "square", caption: "" }] };
+$("portrait-btn").addEventListener("click", e => { current = PORTRAIT; openLightbox(0, e.currentTarget); });
 
 /* ---- One film: its stills ---- */
 let current = null;
