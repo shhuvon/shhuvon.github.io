@@ -241,6 +241,7 @@
     .page-title{margin-bottom:4rem}
   }
   .masonry.cols-2{column-count:2}
+  .pauses-empty{color:var(--pencil);font-style:italic;margin:0 0 4rem}
   .masonry.cols-1{column-count:1;max-width:30rem}
   @media (max-width:900px){ .masonry{column-count:2} }
   @media (max-width:560px){
@@ -271,6 +272,7 @@
         <nav aria-label="Main">
           <ul class="index">
             <li><a href="#films">Films</a></li>
+            <li><a href="#pauses">Pauses</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#research">Research</a></li>
             <li><a href="#lamps">Lamps</a></li>
@@ -305,6 +307,17 @@
             <li><em><a href="https://youtu.be/3GqpiYJQjuE" target="_blank" rel="noopener">Between Up and Down</a></em><span>2023. Documentary. After the floods in Jamalpur. <a href="https://youtu.be/3GqpiYJQjuE" target="_blank" rel="noopener">Watch on YouTube</a></span></li>
           </ul>
         </div>
+  </section>
+
+  <!-- ================= PAUSES (photographs, its own page; list them in PHOTOS in the script) ================= -->
+  <section class="page-view" id="page-pauses" hidden>
+    <div class="album-top">
+      <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
+      <nav class="sub-nav" aria-label="Main"></nav>
+    </div>
+    <h2 class="page-title">Pauses</h2>
+    <p class="pauses-empty" id="pauses-empty">Photographs will hang here soon.</p>
+    <div class="masonry" id="photo-grid"></div>
   </section>
 
   <!-- ================= ABOUT ================= -->
@@ -613,6 +626,12 @@ const FILMS = [
     ]
   }
 ];
+/* =====================================================================
+   PAUSES: your photographs. Upload them to images/pauses/ and list them here,
+   e.g. { src: "images/pauses/01.jpg", shape: "wide", caption: "Dhaka, 2024" },
+   ===================================================================== */
+const PHOTOS = [
+];
 /* ===================================================================== */
 
 const RATIO = { wide: "16 / 9", classic: "4 / 3", tall: "4 / 5", square: "1 / 1" };
@@ -633,6 +652,18 @@ $("film-grid").innerHTML = FILMS.map(f => `
     ${picture(f.cover, f.title)}
     <figcaption>${f.bangla ? `<span class="bn" lang="bn">${esc(f.bangla)}</span>` : ""}<strong>${esc(f.title)}</strong><span>${esc(f.meta[0])}</span></figcaption>
   </a>`).join("");
+
+/* ---- Pauses: photographs, opened in the same lightbox ---- */
+const PAUSES = { title: "Pauses", stills: PHOTOS };
+$("pauses-empty").hidden = PHOTOS.length > 0;
+$("photo-grid").innerHTML = PHOTOS.map((s, n) => `
+  <button class="tile" type="button" data-n="${n}" aria-label="Open photograph ${n + 1} of ${PHOTOS.length}">
+    ${picture(s, s.caption || "Photograph " + (n + 1))}
+    ${s.caption ? `<figcaption><span>${esc(s.caption)}</span></figcaption>` : ""}
+  </button>`).join("");
+$("photo-grid").addEventListener("click", e => {
+  const b = e.target.closest(".tile"); if (b){ current = PAUSES; openLightbox(+b.dataset.n, b); }
+});
 
 /* ---- One film: its stills ---- */
 let current = null;
@@ -662,6 +693,7 @@ $("still-grid").addEventListener("click", e => {
 /* ---- Simple routing: every menu item opens its own page ---- */
 const PAGES = {
   "#films":    ["page-films",    "Films"],
+  "#pauses":   ["page-pauses",   "Pauses"],
   "#about":    ["page-about",    "About"],
   "#research": ["page-research", "Research"],
   "#lamps":    ["page-lamps",    "The Lamps I Walk By"],
