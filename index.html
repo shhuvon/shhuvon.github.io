@@ -126,6 +126,7 @@
   .motto span{display:block;margin-top:1.25rem;font-size:1rem;color:#5E5B52;opacity:0;animation:dry 2s ease-out 3.2s forwards}
   @keyframes dry{to{opacity:1}}
   .still-credit{justify-self:end;font-size:.85rem;font-style:italic;color:rgba(246,246,243,.85);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+  .index li{white-space:nowrap}
   .index{display:flex;gap:2rem;font-size:1rem;margin:0;padding:0;list-style:none;flex-wrap:wrap}
 
   /* ---------- masonry ---------- */
@@ -280,8 +281,8 @@
           <ul class="index">
             <li><a href="#films">Films</a></li>
             <li><a href="#pauses">Pauses</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#research">Research</a></li>
+            <li><a href="#about">Self, Unfinished</a></li>
+            <li><a href="#research">Threads</a></li>
             <li><a href="#lamps">Lamps</a></li>
             <li><a href="#returns">Returns</a></li>
             <li><a href="#books">Books</a></li>
@@ -344,7 +345,7 @@
       <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
       <nav class="sub-nav" aria-label="Main"></nav>
     </div>
-    <h2 class="page-title">About</h2>
+    <h2 class="page-title">Self, Unfinished</h2>
     <div class="about-grid">
       <figure class="about-photo">
         <button class="tile" type="button" id="portrait-btn" aria-label="Open portrait of Shiblul Haque Shuvon">
@@ -371,7 +372,7 @@
       <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
       <nav class="sub-nav" aria-label="Main"></nav>
     </div>
-    <h2 class="page-title">Research</h2>
+    <h2 class="page-title">Threads</h2>
     <div class="room">
       <h3>Publication</h3>
         <ul class="entries">
@@ -799,8 +800,8 @@ $("still-grid").addEventListener("click", e => {
 const PAGES = {
   "#films":    ["page-films",    "Films"],
   "#pauses":   ["page-pauses",   "Pauses"],
-  "#about":    ["page-about",    "About"],
-  "#research": ["page-research", "Research"],
+  "#about":    ["page-about",    "Self, Unfinished"],
+  "#research": ["page-research", "Threads"],
   "#lamps":    ["page-lamps",    "The Lamps I Walk By"],
   "#returns":  ["page-returns",  "Films I Return To"],
   "#books":    ["page-books",    "Where I Went Missing"],
