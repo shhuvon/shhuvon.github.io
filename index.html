@@ -276,12 +276,14 @@
   .whisper a:hover{color:var(--ultramarine)}
   @media (max-width:560px){ .whisper{margin-top:10vh} }
   @media (prefers-reduced-motion:reduce){ .whisper{animation:none;opacity:1} }
-  .poems{max-width:30rem;margin:0 0 4rem auto;margin-right:8vw}
-  .poem{margin:0 0 6rem;position:relative}
-  .poem-pic{position:absolute;right:calc(100% + 6vw);top:.4rem;width:min(24rem,28vw);margin:0}
-  .poem-pic img{display:block;width:100%;height:auto}
-  .poem-pic figcaption{margin-top:.6rem;font-size:.85rem;font-style:italic;color:var(--pencil)}
-  @media (max-width:900px){ .poem-pic{position:static;width:100%;max-width:24rem;margin:0 0 2.5rem} }
+  .poems{margin:0 8vw 4rem 0}
+  .poem{margin:0 0 6rem;display:grid;grid-template-columns:min(24rem,28vw) minmax(0,30rem);column-gap:6vw;justify-content:end;align-content:start}
+  .poem > :not(.poem-pics){grid-column:2}
+  .poem-pics{grid-column:1;grid-row:1 / span 20;align-self:start;margin-top:.4rem;display:flex;flex-direction:column;gap:3rem}
+  .poem-pics figure{margin:0}
+  .poem-pics img{display:block;width:100%;height:auto}
+  .poem-pics figcaption{margin-top:.6rem;font-size:.85rem;font-style:italic;color:var(--pencil)}
+  @media (max-width:900px){ .poem{display:block} .poem-pics{max-width:24rem;margin:0 0 2.5rem;gap:2rem} }
   .poem h3{font-weight:200;font-style:italic;font-size:clamp(1.8rem,4vw,2.3rem);margin:0 0 .3rem;line-height:1.15}
   .poem .src{color:var(--pencil);font-style:italic;margin:0 0 2.5rem}
   .poem .st{font-size:1.1rem;line-height:1.75;margin:0 0 2rem;text-align:justify;text-align-last:left}
@@ -599,7 +601,7 @@
     <p class="page-aside">(not my poems, but ones I loved and keep close)</p>
     <div class="poems">
       <article class="poem">
-        <figure class="poem-pic"><img src="images/verses/madalasa.jpg" alt="Painting of a mother holding her child, in the manner of Raja Ravi Varma" loading="lazy"><figcaption>Raja Ravi Varma, detail</figcaption></figure>
+        <div class="poem-pics"><figure><img src="images/verses/madalasa.jpg" alt="Painting of a mother holding her child, in the manner of Raja Ravi Varma" loading="lazy"><figcaption>Raja Ravi Varma, detail</figcaption></figure></div>
         <h3>Madālasā’s Lullaby</h3>
         <p class="src">from the Mārkaṇḍeya Purāṇa</p>
         <p class="st">You are pure, my child; you have no name.<br>The name you carry was only just made up for you.<br>This body of five elements isn’t yours, and you aren’t its.<br>So why are you crying?</p>
@@ -609,6 +611,10 @@
         <p class="st">Some you call “father”, some “son”,<br>some “mother”, some “beloved”,<br>some “mine” and some “not mine”.<br>Don’t make much of this crowd of beings.</p>
       </article>
       <article class="poem">
+        <div class="poem-pics">
+          <figure><img src="images/verses/gibran-children-1.jpg" alt="Pencil drawing of a tall veiled figure bending over a small glowing light, a child's face at its side" loading="lazy"></figure>
+          <figure><img src="images/verses/gibran-children-2.jpg" alt="Drawing of an open hand with an eye in its palm, wrapped in wings, between two streams of human figures" loading="lazy"><figcaption>Drawings by Kahlil Gibran</figcaption></figure>
+        </div>
         <h3>On Children</h3>
         <p class="src">Kahlil Gibran, from <em>The Prophet</em>, 1923</p>
         <p class="st">And a woman who held a babe against her bosom said, Speak to us of Children.<br>And he said:</p>
