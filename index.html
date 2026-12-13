@@ -250,6 +250,8 @@
   .about-photo .tile{margin:0}
   .about-photo .tile:hover .pic{transform:scale(.97)}
   @media (max-width:760px){ .about-grid{grid-template-columns:1fr;margin-right:0} .about-photo{max-width:20rem} }
+  .page-aside{margin:-5rem 0 5rem;color:var(--pencil);font-style:italic;font-size:1.05rem}
+  @media (max-width:760px){ .page-aside{margin:-3rem 0 3.5rem} }
   .collection-note{color:var(--pencil);font-style:italic;margin:-3rem 0 4rem;max-width:30rem;text-align:justify}
   .masonry.cols-1{column-count:1;max-width:30rem}
   @media (max-width:900px){ .masonry{column-count:2} }
@@ -306,6 +308,7 @@
       <nav class="sub-nav" aria-label="Main"></nav>
     </div>
         <h2 class="page-title">Films</h2>
+    <p class="page-aside">(what I have filmed so far)</p>
         <div class="masonry" id="film-grid"></div>
 
         <div class="other-films">
@@ -323,6 +326,7 @@
       <nav class="sub-nav" aria-label="Main"></nav>
     </div>
     <h2 class="page-title">Pauses</h2>
+    <p class="page-aside">(the world, paused by my shutter)</p>
     <div class="masonry" id="collection-grid"></div>
   </section>
 
