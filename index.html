@@ -74,7 +74,7 @@
     { "@type": "Movie", "name": "Ouroboros Wave", "dateCreated": "2025", "genre": "Docu-fiction", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/ouroboros/02.jpg", "url": "https://shhuvon.github.io/#film/ouroboros" },
     { "@type": "Movie", "name": "Breeze of the Leafless Tree", "dateCreated": "2024", "genre": "Experimental", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/breeze/02.jpg", "url": "https://shhuvon.github.io/#film/breeze" },
     { "@type": "Movie", "name": "Antaral", "alternateName": "অন্তরাল", "dateCreated": "2021", "genre": "Short fiction", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/antaral/01.jpg", "url": "https://shhuvon.github.io/#film/antaral" },
-    { "@type": "Movie", "name": "Sukumar", "dateCreated": "2019", "genre": "Documentary", "about": { "@type": "Person", "name": "Sukumar Barua" }, "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/sukumar/01.jpg", "url": "https://shhuvon.github.io/#film/sukumar" },
+    { "@type": "Movie", "name": "Sukumar", "dateCreated": "2019", "genre": "Documentary", "about": { "@type": "Person", "name": "Sukumar Barua" }, "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/sukumar/01.jpg", "url": "https://shhuvon.github.io/#film/sukumar", "sameAs": "https://www.youtube.com/watch?v=j05-PM8Hcg4" },
     { "@type": "Movie", "name": "Between Up and Down", "dateCreated": "2023", "genre": "Documentary", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "url": "https://youtu.be/3GqpiYJQjuE", "sameAs": "https://www.youtube.com/watch?v=3GqpiYJQjuE" }
   ]
 }
@@ -168,6 +168,8 @@
   .album-head h2 .bn{display:block;font-style:normal;font-size:.6em;line-height:1.5;margin-bottom:.3rem}
   .album-head .meta{color:var(--pencil);margin:0}
   .album-head .note{margin:1rem 0 0;max-width:30rem}
+  .film-video{position:relative;aspect-ratio:16/9;margin:0 0 var(--gap);background:var(--graphite)}
+  .film-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .album-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;font-size:1rem}
 
   /* ---------- text rooms ---------- */
@@ -377,6 +379,7 @@
         <p class="note" id="album-note"></p>
       </div>
     </div>
+    <div id="album-video"></div>
     <div class="masonry" id="still-grid"></div>
     <nav class="album-nav" aria-label="Other films">
       <a id="prev-film" href="#"></a>
@@ -588,6 +591,7 @@ const FILMS = [
     title: "Sukumar",
     meta: ["2019", "Documentary", "Cinematography, editing, direction", "Premiered at Dhaka Lit Fest, 2019"],
     note: "A portrait of the poet and rhymist Sukumar Barua: the rhythm of his verse, and the quiet rhythm of his days.",
+    youtube: "j05-PM8Hcg4",   /* the film on YouTube: shown on the film's page */
     cover: { src: "images/sukumar/01.jpg", shape: "classic" },
     stills: [
       { src: "images/sukumar/01.jpg", shape: "classic", caption: "" },
@@ -624,7 +628,8 @@ function showFilm(f){
   const i = FILMS.indexOf(f);
   $("album-title").innerHTML = titleHTML(f);
   $("album-meta").innerHTML = f.meta.map(m => `<p class="meta">${esc(m)}</p>`).join("");
-  $("album-note").textContent = f.note;
+  $("album-note").innerHTML = esc(f.note) + (f.youtube ? ` <a href="https://youtu.be/${esc(f.youtube)}" target="_blank" rel="noopener">Watch on YouTube</a>` : "");
+  $("album-video").innerHTML = f.youtube ? `<div class="film-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(f.youtube)}?rel=0" title="${esc(f.title)}, the film" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : "";
   $("still-grid").classList.toggle("cols-2", f.stills.length === 2);
   $("still-grid").innerHTML = f.stills.map((s, n) => `
     <button class="tile" type="button" data-n="${n}" aria-label="Open still ${n + 1} of ${f.stills.length}">
