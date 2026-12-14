@@ -301,6 +301,12 @@
   .verse-card blockquote{margin:0;font-size:1.05rem;line-height:1.75;text-align:justify;text-align-last:left}
   .verse-card .more{display:inline-block;margin-top:1.2rem;font-size:.9rem;color:var(--pencil);border-bottom:1px solid currentColor}
   @media (max-width:560px){ .verse-list{margin:0 0 4rem} .verse-card{grid-template-columns:1fr;gap:1.5rem} }
+  /* research entries with a film poster beside them */
+  #page-research .room{max-width:42rem}
+  .entries li.with-pic{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:0 2rem;align-items:start;margin:0 0 2.5rem}
+  .entries li.with-pic figure{margin:0}
+  .entries li.with-pic img{display:block;width:100%;height:auto}
+  @media (max-width:560px){ .entries li.with-pic{grid-template-columns:1fr;gap:1rem 0} .entries li.with-pic figure{width:10rem} }
 </style>
 </head>
 <body>
@@ -426,11 +432,11 @@
     <div class="room">
       <h3>Publication</h3>
         <ul class="entries">
-          <li>Shuvon, Shiblul Haque. 2024. “Opposing Commodification and Accommodating the Commoner in Film: Kamar Ahmed Simon’s <em>Are You Listening!</em> (<em>Shunte Ki Pao!</em>).” <em>Jahangirnagar University Journal of Journalism and Media</em> 5 (1). In Bangla. <a href="https://doi.org/10.59185/jjm.v5i1.21">doi.org/10.59185/jjm.v5i1.21</a></li>
+          <li class="with-pic"><figure><img src="images/research/shunte-ki-pao-poster.jpg" alt="Poster of Are You Listening! (Shunte Ki Pao!) by Kamar Ahmad Simon" loading="lazy"></figure><div>Shuvon, Shiblul Haque. 2024. “Opposing Commodification and Accommodating the Commoner in Film: Kamar Ahmed Simon’s <em>Are You Listening!</em> (<em>Shunte Ki Pao!</em>).” <em>Jahangirnagar University Journal of Journalism and Media</em> 5 (1). In Bangla. <a href="https://doi.org/10.59185/jjm.v5i1.21">doi.org/10.59185/jjm.v5i1.21</a></div></li>
         </ul>
         <h3>Presentations</h3>
         <ul class="entries">
-          <li>“Adaptation Beyond the Text: <em>Uttara</em> as a Hypertext of <em>Uratiya</em>.” International Comparative Literature Association (ICLA) Congress, Seoul, 2025.</li>
+          <li class="with-pic"><figure><img src="images/research/uttara-poster.jpg" alt="French poster of Uttara (The Wrestlers) by Buddhadeb Dasgupta" loading="lazy"></figure><div>“Adaptation Beyond the Text: <em>Uttara</em> as a Hypertext of <em>Uratiya</em>.” International Comparative Literature Association (ICLA) Congress, Seoul, 2025.</div></li>
           <li>“The Outsider’s Dispassion: A Comparative Study of Meursault in <em>The Stranger</em> and Mustafa Saeed in <em>Season of Migration to the North</em>.” ICLA Congress, Seoul, 2025.</li>
           <li>“Opposing Commodification and Accommodating the Commoner in Film: Kamar Ahmed Simon’s <em>Are You Listening!</em>” National Conference on Journalism, Media and Communication, Jahangirnagar University, 2023. In Bangla.</li>
         </ul>
