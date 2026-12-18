@@ -309,102 +309,41 @@
   .entries li.with-pic figure{margin:0}
   .entries li.with-pic img{display:block;width:100%;height:auto}
   @media (max-width:560px){ .entries li.with-pic{grid-template-columns:1fr;gap:1rem 0} .entries li.with-pic figure{width:10rem} }
-  /* ---------- side column: name, motto and menu, like a gallery wall label ---------- */
-  .side{position:fixed;top:0;left:0;bottom:0;width:20.5rem;padding:3.6rem 1.5rem 2.5rem 3rem;display:flex;flex-direction:column;z-index:20;background:var(--wall)}
-  .side-name{margin:0;font-size:1.55rem;white-space:nowrap;font-weight:300;line-height:1.2;letter-spacing:-.01em}
-  .side-name a{border:0}
-  .side-motto{margin:.55rem 0 0;font-style:italic;color:var(--pencil);font-size:1rem}
-  .side-nav{margin-top:3.2rem}
-  .side .index{display:block;margin:0;padding:0;list-style:none}
-  .side .index li{margin:0 0 .55rem}
-  .side .index a{font-size:1.02rem;color:#55554f}
-  .side .index a:hover{color:var(--ultramarine)}
-  .side .index a[aria-current="page"]{color:var(--graphite);border-bottom-color:currentColor}
-  .side-sub{margin-top:2.2rem !important}
-  .side-whisper{margin-top:auto;max-width:14rem;opacity:1;animation:none}
-  .side-whisper p{font-size:.92rem;line-height:1.5}
-  .side-whisper a{font-size:.78rem}
-  .side-toggle{display:none}
-  .stage-whisper{display:none}
-  .page{margin-left:20.5rem}
-  .album-top{display:none !important}
-  .page-view,.album{padding-top:3.6rem}
-  /* ---------- home: one framed work in a lot of white space ---------- */
-  .stage{position:relative;min-height:100vh;padding:5.6rem 4.5rem 3rem 4.5rem}
-  .stage-frame{margin:0;max-width:58rem}
-  .stage-link{display:block;border:0;line-height:0}
-  .stage-link:hover{border:0}
-  .stage-frame img{display:block;width:100%;height:calc(100vh - 12rem);max-height:39rem;min-height:16rem;object-fit:cover;background:var(--canvas);transition:opacity .6s ease}
-  .stage-frame img.fading{opacity:0}
-  .stage-bar{display:flex;justify-content:space-between;gap:1rem;margin-top:1.3rem;font-size:.98rem;color:#55554f}
-  .stage-bar em{font-style:italic;color:var(--graphite)}
-  .stage-count{color:var(--pencil);font-size:.88rem;letter-spacing:.06em}
-  .stage-arrow{position:absolute;top:calc(5.6rem + min(calc(100vh - 12rem),39rem)/2);transform:translateY(-50%);background:none;border:0;font:inherit;font-size:1.35rem;color:#77776f;cursor:pointer;padding:.5rem;line-height:1}
-  .stage-arrow:hover{color:var(--ultramarine)}
-  .stage-prev{left:1.6rem}
-  .stage-next{left:calc(4.5rem + min(58rem,100% - 9rem) + .9rem)}
-  @media (max-width:900px){
-    .side{position:static;width:auto;padding:1.6rem var(--pad) 0;display:block}
-    .side-head{display:grid;grid-template-columns:1fr auto;align-items:start}
-    .side-name{font-size:1.45rem}
-    .side-motto{grid-column:1}
-    .side-toggle{display:flex;flex-direction:column;gap:7px;grid-row:1 / span 2;grid-column:2;background:none;border:0;padding:.7rem .2rem;cursor:pointer}
-    .side-toggle span{display:block;width:26px;height:1px;background:var(--graphite)}
-    .side-nav{display:none;margin:1.6rem 0 .5rem}
-    .side.open .side-nav{display:block}
-    .side-whisper{display:none}
-    .page{margin-left:0}
-    .page-view,.album{padding-top:2.5rem}
-    .stage{min-height:0;padding:2.2rem 0 3rem}
-    .stage-frame img{height:auto;aspect-ratio:3/2;max-height:none}
-    .stage-arrow{display:none}
-    .stage-whisper{display:block;margin-top:3rem}
-  }
 </style>
 </head>
 <body>
-<aside class="side">
-  <div class="side-head">
-    <h1 class="side-name"><a href="#">Shiblul Haque Shuvon</a></h1>
-    <p class="side-motto"><span lang="de">Einmal ist keinmal.</span></p>
-    <button class="side-toggle" id="side-toggle" type="button" aria-expanded="false" aria-controls="side-nav" aria-label="Menu"><span></span><span></span></button>
-  </div>
-  <nav class="side-nav" id="side-nav" aria-label="Main">
-    <ul class="index side-main">
-      <li><a href="#films">Films</a></li>
-      <li><a href="#pauses">Pauses</a></li>
-      <li><a href="#lamps">Lamps</a></li>
-      <li><a href="#returns">Returns</a></li>
-      <li><a href="#books">Books</a></li>
-      <li><a href="#verses">Verses</a></li>
-      <li><a href="#research">Cogito</a></li>
-    </ul>
-    <ul class="index side-sub">
-      <li><a href="#about">Self, Unfinished</a></li>
-      <li><a href="#contact">Knock</a></li>
-    </ul>
-  </nav>
-  <div class="whisper side-whisper">
-    <p>You are pure, my child; you have no name.</p>
-    <a href="#verses/madalasa">read the lullaby · Mārkaṇḍeya Purāṇa</a>
-  </div>
-</aside>
 <div class="page">
 
   <!-- ================= HOME ================= -->
   <div id="home">
-    <section class="stage" aria-label="Selected work">
-      <figure class="stage-frame">
-        <a class="stage-link" id="stage-link" href="#"><img id="stage-img" src="images/hero-clouds.jpg" alt=""></a>
-        <figcaption class="stage-bar"><span id="stage-cap"></span><span class="stage-count" id="stage-count"></span></figcaption>
-      </figure>
-      <button class="stage-arrow stage-prev" id="stage-prev" type="button" aria-label="Previous work">&#8592;</button>
-      <button class="stage-arrow stage-next" id="stage-next" type="button" aria-label="Next work">&#8594;</button>
-      <div class="whisper stage-whisper">
-        <p>You are pure, my child; you have no name.</p>
-        <a href="#verses/madalasa">read the lullaby · Mārkaṇḍeya Purāṇa</a>
+    <header class="wall">
+      <div class="wall-still" role="img" aria-label="Bright clouds over the corner of a pink building, a bird on its edge; a photograph from Half-Lit Rooms"></div>
+      <div class="wall-top">
+        <h1 class="name">Shiblul Haque Shuvon</h1>
+        <nav aria-label="Main">
+          <ul class="index">
+            <li><a href="#films">Films</a></li>
+            <li><a href="#pauses">Pauses</a></li>
+            <li><a href="#lamps">Lamps</a></li>
+            <li><a href="#returns">Returns</a></li>
+            <li><a href="#books">Books</a></li>
+            <li><a href="#verses">Verses</a></li>
+            <li><a href="#research">Cogito</a></li>
+            <li><a href="#about">Self, Unfinished</a></li>
+            <li><a href="#contact">Knock</a></li>
+          </ul>
+        </nav>
       </div>
-    </section>
+      <div class="motto">
+        <p lang="de">Einmal ist keinmal.</p>
+        <span>Once is never.</span>
+        <div class="whisper">
+          <p>You are pure, my child; you have no name.</p>
+          <a href="#verses/madalasa">read the lullaby · Mārkaṇḍeya Purāṇa</a>
+        </div>
+      </div>
+      <p class="still-credit"><a href="#pauses/half-lit-rooms">Half-Lit Rooms</a></p>
+    </header>
   </div>
 
   <!-- ================= FILMS (its own page) ================= -->
@@ -1055,48 +994,6 @@ function showVerses(slug){
     : '<a href="#books">‹ Where I Went Missing</a><a href="#">Home ›</a>';
   if (one) document.title = one.querySelector("h3").textContent + " · Verses I Carry · Shiblul Haque Shuvon";
 }
-/* ---- Home: one work at a time, framed in white ---- */
-const SLIDES = [
-  { src: "images/hero-clouds.jpg", title: "Half-Lit Rooms", kind: "Pauses", href: "#pauses/half-lit-rooms" },
-  { film: "drumbeats", src: "images/drumbeats/03.jpg" },
-  { film: "ouroboros", src: "images/ouroboros/02.jpg" },
-  { film: "breeze", src: "images/breeze/01.jpg" },
-  { film: "antaral", src: "images/antaral/01.jpg" },
-  { film: "sukumar", src: "images/sukumar/01.jpg" }
-].map(sl => {
-  if (!sl.film) return sl;
-  const f = FILMS.find(x => x.id === sl.film);
-  return { src: sl.src, title: f.title, kind: "Film", year: f.meta[0], href: "#film/" + f.id };
-});
-let slide = 0, slideTimer = null;
-function showSlide(n){
-  slide = (n + SLIDES.length) % SLIDES.length;
-  const sl = SLIDES[slide], img = $("stage-img");
-  img.classList.add("fading");
-  setTimeout(() => {
-    img.src = sl.src; img.alt = sl.title;
-    $("stage-link").href = sl.href;
-    $("stage-cap").innerHTML = `<em>${sl.title}</em> · ${sl.kind}${sl.year ? " · " + sl.year : ""}`;
-    $("stage-count").textContent = (slide + 1) + " / " + SLIDES.length;
-    img.onload = () => img.classList.remove("fading");
-    if (img.complete) img.classList.remove("fading");
-  }, 350);
-}
-function autoSlide(){ clearInterval(slideTimer); slideTimer = setInterval(() => { if (!$("home").hidden) showSlide(slide + 1); }, 7000); }
-$("stage-prev").onclick = () => { showSlide(slide - 1); autoSlide(); };
-$("stage-next").onclick = () => { showSlide(slide + 1); autoSlide(); };
-document.addEventListener("keydown", e => {
-  if ($("home").hidden || !$("lightbox").hidden) return;
-  if (e.key === "ArrowLeft") { showSlide(slide - 1); autoSlide(); }
-  if (e.key === "ArrowRight") { showSlide(slide + 1); autoSlide(); }
-});
-let sx = null;
-document.querySelector(".stage").addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
-document.querySelector(".stage").addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { showSlide(slide + (dx < 0 ? 1 : -1)); autoSlide(); } sx = null; });
-showSlide(0); autoSlide();
-/* phone menu */
-$("side-toggle").onclick = () => { const o = document.querySelector(".side").classList.toggle("open"); $("side-toggle").setAttribute("aria-expanded", o); };
-window.addEventListener("hashchange", () => { document.querySelector(".side").classList.remove("open"); $("side-toggle").setAttribute("aria-expanded", false); });
 /* ---- Simple routing: every menu item opens its own page ---- */
 const PAGES = {
   "#films":    ["page-films",    "Films"],
@@ -1110,10 +1007,10 @@ const PAGES = {
   "#contact":  ["page-contact",  "Knock"]
 };
 /* the same menu at the top of every page, with the current page marked */
-const MENU = document.querySelector(".side .side-main");
+const MENU = document.querySelector(".wall .index");
 document.querySelectorAll(".sub-nav").forEach(n => n.appendChild(MENU.cloneNode(true)));
 function markMenu(hash){
-  document.querySelectorAll(".sub-nav a, .side-nav a").forEach(a => {
+  document.querySelectorAll(".sub-nav a").forEach(a => {
     if (a.getAttribute("href") === hash) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
 }
@@ -1136,7 +1033,6 @@ function route(){
     document.title = pg[1] + " · Shiblul Haque Shuvon";
     if (pg[0] === "page-verses") showVerses(vm && vm[1]);
   } else {
-    markMenu("");
     document.title = "Shiblul Haque Shuvon · Filmmaker, Bangladesh";
   }
   window.scrollTo(0, 0);
