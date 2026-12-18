@@ -171,6 +171,12 @@
   .album-head h2 .bn{display:block;font-style:normal;font-size:.6em;line-height:1.5;margin-bottom:.3rem}
   .album-head .meta{color:var(--pencil);margin:0}
   .album-head .note{margin:1rem 0 0;max-width:30rem}
+  .album-words{display:contents}
+  .album-poster{margin:0;background:var(--canvas)}
+  .album-poster img{display:block;width:100%;height:auto}
+  .album-head.has-poster{grid-template-columns:min(16rem,30vw) minmax(0,34rem);gap:0 4rem;align-items:end}
+  .album-head.has-poster .album-words{display:block}
+  .album-head.has-poster h2{margin-bottom:1.6rem}
   .film-video{position:relative;aspect-ratio:16/9;margin:0 0 var(--gap);background:var(--graphite)}
   .film-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .album-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;font-size:1rem}
@@ -259,7 +265,8 @@
     .masonry,.masonry.cols-2{column-count:1}
     .motto{padding-left:0}
     .index{gap:.15rem 1rem}
-    .album-head{grid-template-columns:1fr}
+    .album-head,.album-head.has-poster{grid-template-columns:1fr;gap:1.6rem}
+    .album-poster{max-width:14rem}
     .room,.page-view .room{margin:0 0 6rem}
     .tile figcaption{opacity:1}
     .lb-prev,.lb-next{top:auto;bottom:-3rem;transform:none}
@@ -485,11 +492,14 @@
       <p class="name"><a href="#">Shiblul Haque Shuvon</a></p>
       <nav class="sub-nav" aria-label="Main"></nav>
     </div>
-    <div class="album-head">
-      <h2 id="album-title"></h2>
-      <div>
-        <div id="album-meta"></div>
-        <p class="note" id="album-note"></p>
+    <div class="album-head" id="album-head">
+      <figure class="album-poster" id="album-poster" hidden></figure>
+      <div class="album-words">
+        <h2 id="album-title"></h2>
+        <div>
+          <div id="album-meta"></div>
+          <p class="note" id="album-note"></p>
+        </div>
       </div>
     </div>
     <div id="album-video"></div>
@@ -980,6 +990,9 @@ function showFilm(f){
   current = f;
   const i = FILMS.indexOf(f);
   $("album-title").innerHTML = titleHTML(f);
+  $("album-poster").innerHTML = f.poster ? `<img src="${esc(f.poster)}" alt="Poster for ${esc(f.title)}">` : "";
+  $("album-poster").hidden = !f.poster;
+  $("album-head").classList.toggle("has-poster", !!f.poster);
   $("album-meta").innerHTML = f.meta.map(m => `<p class="meta">${esc(m)}</p>`).join("");
   $("album-note").innerHTML = esc(f.note) + (f.youtube ? ` <a href="https://youtu.be/${esc(f.youtube)}" target="_blank" rel="noopener">Watch on YouTube</a>` : "");
   $("album-video").innerHTML = f.youtube ? `<div class="film-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(f.youtube)}?rel=0" title="${esc(f.title)}, the film" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : "";
