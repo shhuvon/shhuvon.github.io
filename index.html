@@ -309,7 +309,7 @@
   .entries li.with-pic figure{margin:0}
   .entries li.with-pic img{display:block;width:100%;height:auto}
   @media (max-width:560px){ .entries li.with-pic{grid-template-columns:1fr;gap:1rem 0} .entries li.with-pic figure{width:10rem} }
-  /* ---------- films: a numbered list of posters ---------- */
+  /* ---------- films: a list of posters ---------- */
   .film-list{list-style:none;margin:0 8vw 0 0;padding:0;display:flex;flex-direction:column;gap:5rem}
   .film-row{display:grid;grid-template-columns:min(17rem,32vw) minmax(0,32rem);gap:0 4.5rem;align-items:center;justify-content:end;border:0;color:inherit}
   .film-row:hover{border:0;color:inherit}
@@ -317,14 +317,13 @@
   .fr-pic img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;transition:transform .45s ease}
   .film-row:hover .fr-pic img{transform:scale(.96)}
   .fr-text{display:flex;flex-direction:column}
-  .fr-num{font-size:.9rem;letter-spacing:.18em;color:var(--pencil);margin-bottom:1.2rem}
   .fr-bn{font-size:1.15rem;margin-bottom:.2rem}
   .fr-title{font-weight:200;font-style:italic;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;transition:color .3s}
   .film-row:hover .fr-title{color:var(--ultramarine)}
   .fr-meta{color:var(--pencil);font-size:.95rem;margin:.6rem 0 1.1rem}
   .fr-note{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   .fr-more{align-self:flex-start;margin-top:1.2rem;font-size:.9rem;color:var(--pencil);border-bottom:1px solid currentColor}
-  @media (max-width:700px){ .film-list{margin:0;gap:4rem} .film-row{grid-template-columns:1fr;gap:1.4rem} .fr-pic{max-width:16rem} .fr-num{margin-bottom:.6rem} }
+  @media (max-width:700px){ .film-list{margin:0;gap:4rem} .film-row{grid-template-columns:1fr;gap:1.4rem} .fr-pic{max-width:16rem} }
 </style>
 </head>
 <body>
@@ -740,6 +739,7 @@ const FILMS = [
     note: "A family in a Harijan colony on hospital land, facing eviction. Memory, nostalgia, and a community that keeps its rhythm while the ground is taken away.",
     cover: { src: "images/drumbeats/03.jpg", shape: "wide" },
     /* "full" (optional) is the uncropped frame shown in the lightbox */
+    poster: "images/drumbeats/poster.jpg",
     stills: [
       { src: "images/drumbeats/01.jpg", shape: "wide", caption: "" },
       { src: "images/drumbeats/02.jpg", shape: "wide", caption: "" },
@@ -747,8 +747,7 @@ const FILMS = [
       { src: "images/drumbeats/04.jpg", full: "images/drumbeats/04-full.jpg", shape: "tall", caption: "" },
       { src: "images/drumbeats/05.jpg", shape: "wide", caption: "" },
       { src: "images/drumbeats/06.jpg", full: "images/drumbeats/06-full.jpg", shape: "tall", caption: "" },
-      { src: "images/drumbeats/07.jpg", shape: "wide", caption: "" },
-      { src: "images/drumbeats/poster.jpg", shape: "tall", caption: "Poster" }
+      { src: "images/drumbeats/07.jpg", shape: "wide", caption: "" }
     ]
   },
   {
@@ -758,11 +757,11 @@ const FILMS = [
     meta: ["2025", "Docu-fiction", "Director", "Funded by Oxfam in Bangladesh"],
     note: "When the river takes the land, what remains of the ancestors? A docu-fiction on climate displacement and the loss of ancestral ground.",
     cover: { src: "images/ouroboros/02.jpg", shape: "classic" },
+    poster: "images/ouroboros/poster-clean.jpg",
     stills: [
       { src: "images/ouroboros/01.jpg", shape: "classic", caption: "" },
       { src: "images/ouroboros/02.jpg", shape: "classic", caption: "" },
-      { src: "images/ouroboros/03.jpg", shape: "wide",    caption: "" },
-      { src: "images/ouroboros/poster-clean.jpg", shape: "tall", caption: "Poster" }
+      { src: "images/ouroboros/03.jpg", shape: "wide",    caption: "" }
     ]
   },
   {
@@ -772,11 +771,11 @@ const FILMS = [
     meta: ["2024", "Experimental narrative", "Director, editor"],
     note: "Through still frames, the rooms of a university: political apathy, and the refuge people seek in faith.",
     cover: { src: "images/breeze/poster.jpg", shape: "tall" },
+    poster: "images/breeze/poster.jpg",
     stills: [
       { src: "images/breeze/01.jpg", shape: "wide", caption: "" },
       { src: "images/breeze/02.jpg", shape: "wide", caption: "" },
-      { src: "images/breeze/03.jpg", shape: "wide", caption: "" },
-      { src: "images/breeze/poster.jpg", shape: "tall", caption: "Poster" }
+      { src: "images/breeze/03.jpg", shape: "wide", caption: "" }
     ]
   },
   {
@@ -786,8 +785,8 @@ const FILMS = [
     meta: ["2024", "Video art", "Writing, editing, direction"],
     note: "Voyeurism set against mediated violence: the gaze that watches, and what it refuses to see.",
     cover: { src: "images/ejaculation/poster.jpg", shape: "tall" },
+    poster: "images/ejaculation/poster.jpg",
     stills: [
-      { src: "images/ejaculation/poster.jpg", shape: "tall", caption: "Poster" }
     ]
   },
   {
@@ -797,8 +796,8 @@ const FILMS = [
     meta: ["2023", "Documentary", "Writing, editing, direction", "Liberation Docfest, 2024"],
     note: "The matrilineal world of the Mandi people meets a patriarchal Bengali one, and asks what lies between and beyond them.",
     cover: { src: "images/beyond/poster.jpg", shape: "tall" },
+    poster: "images/beyond/poster.jpg",
     stills: [
-      { src: "images/beyond/poster.jpg", shape: "tall", caption: "Poster" }
     ]
   },
   {
@@ -809,8 +808,8 @@ const FILMS = [
     note: "After the floods in Jamalpur: the water rises, the water falls, and people go on living in between.",
     youtube: "3GqpiYJQjuE",
     cover: { src: "images/between/poster.jpg", shape: "tall" },
+    poster: "images/between/poster.jpg",
     stills: [
-      { src: "images/between/poster.jpg", shape: "tall", caption: "Poster" }
     ]
   },
   {
@@ -821,10 +820,10 @@ const FILMS = [
     note: "Alienation, and a world seen slightly askew.",
     youtube: "3TNvTzUo7qU",
     cover: { src: "images/antaral/01.jpg", shape: "wide" },
+    poster: "images/antaral/poster.jpg",
     stills: [
       { src: "images/antaral/01.jpg", shape: "wide", caption: "" },
-      { src: "images/antaral/02.jpg", shape: "wide", caption: "" },
-      { src: "images/antaral/poster.jpg", shape: "tall", caption: "Poster" }
+      { src: "images/antaral/02.jpg", shape: "wide", caption: "" }
     ]
   },
   {
@@ -835,9 +834,9 @@ const FILMS = [
     note: "A portrait of the poet and rhymist Sukumar Barua: the rhythm of his verse, and the quiet rhythm of his days.",
     youtube: "kzgkdFJYxbY",   /* the film on YouTube: shown on the film's page */
     cover: { src: "images/sukumar/01.jpg", shape: "classic" },
+    poster: "images/sukumar/03.jpg",
     stills: [
       { src: "images/sukumar/01.jpg", shape: "classic", caption: "" },
-      { src: "images/sukumar/03.jpg", shape: "tall",    caption: "Poster" },
       { src: "images/sukumar/02.jpg", shape: "wide",    caption: "" }
     ]
   }
@@ -928,17 +927,12 @@ function picture(item, alt){
 }
 function titleHTML(f){ return (f.bangla ? `<span class="bn" lang="bn">${esc(f.bangla)}</span>` : "") + esc(f.title); }
 
-/* ---- Films page: a numbered list, each film shown by its poster ---- */
-function listPic(f){
-  if (f.listPic) return f.listPic;
-  const p = f.stills.find(s => /poster/i.test(s.caption || "") || /poster/.test(s.src));
-  return p ? p.src : f.cover.src;
-}
+/* ---- Films page: a list, each film shown by its poster (posters live only here) ---- */
+function listPic(f){ return f.poster || f.cover.src; }
 $("film-grid").innerHTML = FILMS.map((f, n) => `
   <li><a class="film-row" href="#film/${f.id}">
     <span class="fr-pic"><img src="${esc(listPic(f))}" alt="${esc(f.title)}" loading="lazy"></span>
     <span class="fr-text">
-      <span class="fr-num">${String(n + 1).padStart(2, "0")}</span>
       ${f.bangla ? `<span class="fr-bn bn" lang="bn">${esc(f.bangla)}</span>` : ""}
       <span class="fr-title">${esc(f.title)}</span>
       <span class="fr-meta">${esc(f.meta.slice(0, 3).join(" · "))}</span>
