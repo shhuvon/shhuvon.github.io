@@ -77,6 +77,7 @@
     { "@type": "Movie", "name": "Antaral", "alternateName": "অন্তরাল", "dateCreated": "2021", "genre": "Short fiction", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/antaral/01.jpg", "url": "https://shhuvon.github.io/#film/antaral", "sameAs": "https://www.youtube.com/watch?v=3TNvTzUo7qU" },
     { "@type": "Movie", "name": "Sukumar", "dateCreated": "2019", "genre": "Documentary", "about": { "@type": "Person", "name": "Sukumar Barua" }, "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/sukumar/01.jpg", "url": "https://shhuvon.github.io/#film/sukumar", "sameAs": "https://www.youtube.com/watch?v=kzgkdFJYxbY" },
     { "@type": "Movie", "name": "Between Up and Down", "alternateName": "ওঠা নামার মাঝে", "dateCreated": "2023", "genre": "Documentary", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/between/poster.jpg", "url": "https://shhuvon.github.io/#film/between", "sameAs": "https://www.youtube.com/watch?v=3GqpiYJQjuE" },
+    { "@type": "Movie", "name": "Sleepless Kiss", "dateCreated": "2024", "genre": "Documentary", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/sleepless/poster.jpg", "url": "https://shhuvon.github.io/#film/sleepless" },
     { "@type": "Movie", "name": "Ejaculation", "dateCreated": "2024", "genre": "Video art", "countryOfOrigin": { "@type": "Country", "name": "Bangladesh" }, "director": { "@id": "https://shhuvon.github.io/#person" }, "image": "https://shhuvon.github.io/images/ejaculation/poster.jpg", "url": "https://shhuvon.github.io/#film/ejaculation" }
   ]
 }
@@ -378,12 +379,6 @@
     <p class="page-aside">(what I have filmed so far)</p>
         <ol class="film-list" id="film-grid"></ol>
 
-        <div class="other-films">
-          <h3 class="section-name">Other films</h3>
-          <ul>
-            <li><em>Sleepless Kiss</em><span>2024. An auto-ethnographic short: motherhood, and the wish to keep studying.</span></li>
-          </ul>
-        </div>
   </section>
 
   <!-- ================= PAUSES (photographs, its own page; collections are listed in COLLECTIONS in the script) ================= -->
@@ -804,6 +799,21 @@ const FILMS = [
     cover: { src: "images/ejaculation/poster.jpg", shape: "tall" },
     poster: "images/ejaculation/poster.jpg",
     stills: [
+    ]
+  },
+  {
+    id: "sleepless",
+    bangla: "",
+    title: "Sleepless Kiss",
+    meta: ["2024", "Auto-ethnographic short", "Director"],
+    note: "A mother at her books, a child asleep behind the net: the pull between motherhood and the wish to keep studying.",
+    cover: { src: "images/sleepless/01.jpg", shape: "wide" },
+    poster: "images/sleepless/poster.jpg",
+    stills: [
+      { src: "images/sleepless/01.jpg", shape: "wide", caption: "" },
+      { src: "images/sleepless/02.jpg", shape: "wide", caption: "" },
+      { src: "images/sleepless/03.jpg", shape: "wide", caption: "" },
+      { src: "images/sleepless/04.jpg", shape: "wide", caption: "" }
     ]
   },
   {
