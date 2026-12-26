@@ -333,6 +333,28 @@
   .fr-note{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   .fr-more{align-self:flex-start;margin-top:1.2rem;font-size:.9rem;color:var(--pencil);border-bottom:1px solid currentColor}
   @media (max-width:700px){ .film-list{margin:0;gap:4rem} .film-row{grid-template-columns:1fr;gap:1.4rem} .fr-pic{max-width:16rem} }
+  /* ---------- a Pauses collection with words: photograph, epitaph, translation, context ---------- */
+  .stones{display:flex;flex-direction:column;gap:7rem}
+  .stone{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0 4.5rem;align-items:center}
+  .stone .tile{margin:0}
+  .stone .tile img.pic{aspect-ratio:4/3;object-fit:cover}
+  .stone.upright .tile{max-width:34rem;justify-self:end}
+  .stone.upright .tile img.pic{aspect-ratio:3/4}
+  .stone-text{max-width:31rem}
+  .stone blockquote{margin:0 0 2rem;font-weight:200;font-style:italic;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.4}
+  .stone blockquote p{margin:0 0 1.1rem}
+  .stone blockquote p:last-child{margin:0}
+  .stone h3{font-size:1.3rem;font-weight:400;line-height:1.5;margin:0 0 .8rem}
+  .stone h4{font-size:.9rem;font-weight:400;color:var(--pencil);margin:0 0 .2rem}
+  .stone-bn{font-size:1.08rem;line-height:1.8;margin:0 0 1.4rem}
+  .stone-bn p{margin:0 0 .8rem}
+  .stone-note{font-size:.98rem;line-height:1.85;text-align:justify;margin:0 0 1.2rem}
+  @media (max-width:900px){
+    .stones{gap:4.5rem}
+    .stone{grid-template-columns:1fr;gap:1.6rem}
+    .stone.upright .tile{justify-self:start}
+    .stone-text{max-width:none}
+  }
 </style>
 </head>
 <body>
@@ -894,6 +916,111 @@ const FILMS = [
    ===================================================================== */
 const COLLECTIONS = [
   {
+    /* This collection has words beside every photograph ("texts: true").
+       In epitaph and translation, | starts a new line and || a new verse. */
+    id: "a-link-death-cannot-sever",
+    title: "A Link Death Cannot Sever",
+    note: "Epitaphs of the Armenian Church, Dhaka",
+    texts: true,
+    cover: { src: "images/pauses/a-link-death-cannot-sever/01.jpg", shape: "classic-tall" },
+    photos: [
+      { src: "images/pauses/a-link-death-cannot-sever/01.jpg", shape: "classic-tall", caption: "", alt: "The nave of the Armenian Church in Dhaka: dark wooden pews on both sides of a marble aisle leading to the altar", 
+        heading: "আর্মেনিয়ান চার্চের ভেতরে, আরমানিটোলা, ঢাকা", 
+        notes: [["", "দুই পাশে সারি সারি পুরোনো কাঠের বেঞ্চ, মাঝখানে মার্বেলের পথ, আর সেই পথের শেষে বেদি। একসময় এখানেই প্রার্থনায় বসতেন ঢাকার আর্মেনীয়রা। তাঁদের অনেকেই আজ শুয়ে আছেন এই গির্জার প্রাঙ্গণে।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/02.jpg", shape: "classic", caption: "", alt: "Painted plaque in a gilded frame reading Armenian Church 1781", 
+        heading: "আর্মেনিয়ান চার্চ, ১৭৮১", 
+        notes: [["", "পুরান ঢাকার আরমানিটোলায় দাঁড়িয়ে থাকা এই গির্জা একসময়ের আর্মেনীয় বণিক সম্প্রদায়ের স্মৃতিচিহ্ন। ব্যবসার টানে তাঁরা এসেছিলেন বহু দূরের দেশ থেকে, আর এই শহরেই গড়ে তুলেছিলেন নিজেদের উপাসনালয়। সেই মানুষেরা আজ আর নেই, কিন্তু তাঁদের নাম আর ভালোবাসার কথাগুলো রয়ে গেছে এখানকার পাথরে।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/03.jpg", shape: "classic", caption: "", alt: "Cracked marble epitaph beneath carved ivy and flowers", 
+        epitaph: "As I loved him, so I miss him,|In my memory he is near,|Loved, remembered, longed for always,|Bringing many a silent tear.||Weep not for me, my sweetheart dear,|I am not dead, but sleeping here.|I was not yours but Christ’s alone,|He loved me best and took me home.", 
+        translation: "“যেমন তাঁকে ভালোবেসেছি, তেমনি তাঁর অভাব অনুভব করি,|আমার স্মৃতিতে তিনি কাছেই আছেন,|ভালোবাসায়, স্মরণে, চিরদিনের আকাঙ্ক্ষায়,|বয়ে আনেন কত নীরব অশ্রু।||আমার জন্য কেঁদো না, প্রিয়তমা আমার,|আমি মৃত নই, এখানে শুধু ঘুমিয়ে আছি।|আমি তোমার ছিলাম না, ছিলাম কেবল খ্রিষ্টের,|তিনিই আমাকে সবচেয়ে বেশি ভালোবেসে ঘরে নিয়ে গেছেন।”", 
+        notes: [["প্রেক্ষাপট", "যায়ীর (Jairus) নামে একজনের মেয়ে মারা গেলে যিশু বলেছিলেন, মেয়েটি মরেনি, ঘুমিয়ে আছে (Luke 8:52)। “আমি মৃত নই, ঘুমিয়ে আছি” সেই কথারই প্রতিধ্বনি। বাইবেলে আরও আছে, মানুষ বাঁচুক বা মরুক, সে প্রভুরই (Romans 14:8)।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/04.jpg", shape: "classic", caption: "", alt: "Broken marble slab, its white-filled cracks running through the inscription", 
+        epitaph: "He that cometh to me|I shall in no wise cast out.", 
+        translation: "“যে আমার কাছে আসে, তাকে আমি কোনোমতেই ফিরিয়ে দেব না।”", 
+        notes: [["প্রেক্ষাপট", "পাঁচটি রুটি ও দুটি মাছ দিয়ে পাঁচ হাজার মানুষকে খাওয়ানোর পরদিন লোকেরা যিশুকে খুঁজতে খুঁজতে কফরনাহূমে এসে পৌঁছায়। সেখানে তিনি তাদের বলেন, “আমিই সেই জীবন-খাদ্য” (I am the bread of life), আর এরপরই এই কথাটি বলেন (John 6:35-37)।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/05.jpg", shape: "classic", caption: "", alt: "Stained marble with raised italic lettering, a grandchild’s verse", 
+        epitaph: "It was hard to part with you, dear Grandpa,|No eyes can see me weep,|But ever in my aching heart|Your beautiful memory keep.", 
+        translation: "“প্রিয় দাদু, তোমাকে বিদায় দেওয়া বড় কঠিন ছিল,|আমার কান্না কারও চোখে পড়ে না,|তবু আমার ব্যথাভরা হৃদয়ে চিরদিন|রয়ে যাবে তোমার সুন্দর স্মৃতি।”", 
+        notes: [["প্রেক্ষাপট", "এটি বাইবেলের বাণী নয়, দাদুর স্মরণে লেখা একটি ছোট কবিতা। ফলকের নিচের দিকে লেখা আছে, এটি বসিয়েছেন তাঁর নাতনি।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/06.jpg", shape: "classic", caption: "", alt: "Worn gravestone from 1893, a faint verse in its last two lines", 
+        epitaph: "Go home my children and cease your tears,|I must lie here till Christ appears.", 
+        translation: "“ঘরে ফিরে যাও, সন্তানেরা আমার, থামাও চোখের জল,|খ্রিষ্টের আগমন পর্যন্ত আমাকে এখানেই শুয়ে থাকতে হবে।”", 
+        notes: [["প্রেক্ষাপট", "যিশু বলেছিলেন, এমন সময় আসছে যখন কবরে থাকা সবাই তাঁর কণ্ঠ শুনে বেরিয়ে আসবে (John 5:28-29)। খ্রিষ্টানরা বিশ্বাস করেন, যিশু একদিন আবার পৃথিবীতে আসবেন, আর সেদিন মৃতরা জীবিত হয়ে উঠবেন।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/07.jpg", shape: "classic", caption: "", alt: "Cracked gravestone from 1874 whose lead letters are falling away", 
+        epitaph: "Weep not for me, lament no more,|I am not lost but gone before.", 
+        translation: "“আমার জন্য কেঁদো না, আর বিলাপ কোরো না,|আমি হারিয়ে যাইনি, শুধু আগে চলে গেছি।”", 
+        notes: [["প্রেক্ষাপট", "যিশুকে ক্রুশে দিতে নিয়ে যাওয়ার সময় কয়েকজন নারী কাঁদছিলেন, তিনি তাঁদের বলেছিলেন, “আমার জন্য কেঁদো না” (Luke 23:28)। পরের লাইনটি বাইবেলের নয়, একটি প্রচলিত সমাধিবাক্য।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/08.jpg", shape: "classic", caption: "", alt: "Grey stone with fallen orange petals under the inscription", 
+        epitaph: "He is not dead but sleepeth.", 
+        translation: "“তিনি মৃত নন, ঘুমিয়ে আছেন।”", 
+        notes: [["প্রেক্ষাপট", "যায়ীর (Jairus) নামে এক সমাজগৃহের নেতার বারো বছরের মেয়ে মারা গেলে যিশু তাঁর বাড়িতে গিয়ে শোকার্ত মানুষদের বলেছিলেন, “কেঁদো না, সে মরেনি, ঘুমিয়ে আছে” (Luke 8:52)। এরপর তিনি মেয়েটির হাত ধরে তাকে উঠতে বলেন, আর সে জীবিত হয়ে উঠে দাঁড়ায়।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/09.jpg", shape: "classic", caption: "", alt: "Weathered stone carved with a verse in blackletter", 
+        epitaph: "There are thoughts that never perish,|Bright, unfading, through long years;|So thy memory we cherish,|Shrined in hope, embalmed in tears.", 
+        translation: "“কোনো কোনো ভাবনার মৃত্যু নেই—|দীর্ঘ ধূসর বছরের ওপারেও তারা জেগে থাকে, নক্ষত্রের মতো অমলিন;|তেমনি তোমার স্মৃতি আমরা রেখেছি হৃদয়ের গভীরে—|আশার নিভৃত বেদিতে, অশ্রুর শিশিরে অক্ষয় ক’রে।”", 
+        notes: [["প্রেক্ষাপট", "এটি বাইবেলের বাণী নয়, প্রিয়জনের স্মরণে সমাধিতে লেখা একটি ইংরেজি কবিতা। এই গির্জার অন্তত দুটি সমাধিতে একই কবিতা লেখা আছে। কবিতার “embalmed” শব্দটি এসেছে মৃতদেহ নষ্ট হওয়া থেকে বাঁচিয়ে রাখার পুরোনো রীতি থেকে।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/10.jpg", shape: "classic", caption: "", alt: "Marble with four lines of thin, punched italic capitals", 
+        epitaph: "Not dead to us who loved her,|Not dead but gone before,|She lives to us in memory still|As in the days of yore.", 
+        translation: "“আমরা যারা তাঁকে ভালোবেসেছি, আমাদের কাছে তিনি মৃত নন,|মৃত নন, শুধু আগে চলে গেছেন,|আমাদের স্মৃতিতে তিনি আজও বেঁচে আছেন|সেই পুরোনো দিনের মতোই।”", 
+        notes: [["প্রেক্ষাপট", "কবিতাটি বাইবেলের নয়, তবে এর ভাবনার মিল আছে যিশুর এই কথার সঙ্গে: যে আমাকে বিশ্বাস করে, সে মরলেও জীবিত থাকবে (John 11:25)।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/11.jpg", shape: "classic", caption: "", alt: "White marble half covered by dark growth, the letters barely showing", 
+        epitaph: "Lord, when thy kingdom comes,|remember me.", 
+        translation: "“প্রভু, যখন তোমার রাজ্য (ঈশ্বরের রাজ্য, পৃথিবীর কোনো রাজত্ব নয়) আসবে,|আমাকে মনে রেখো।”", 
+        notes: [["প্রেক্ষাপট", "যিশুর পাশে ক্রুশবিদ্ধ দুই অপরাধীর একজন মৃত্যুর আগে তাঁকে এই অনুরোধ করেছিল (Luke 23:42)। উত্তরে যিশু তাকে বলেছিলেন, আজই তুমি আমার সঙ্গে পরমদেশে (Paradise) থাকবে (Luke 23:43)।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/12.jpg", shape: "classic", caption: "", alt: "Mottled stone inscribed with two lines of a hymn", 
+        epitaph: "Rock of Ages, cleft for me,|Let me hide myself in Thee.", 
+        translation: "“হে অনন্ত যুগের শিলা, আমারই জন্য বিদীর্ণ,|তোমার মাঝে আমাকে আশ্রয় নিতে দাও।”", 
+        notes: [["প্রেক্ষাপট", "এটি আঠারো শতকের ইংরেজ ধর্মযাজক অগাস্টাস টপলেডির (Augustus Toplady) লেখা একটি বিখ্যাত খ্রিষ্টীয় গানের প্রথম দুই লাইন। বাইবেলে আছে, ঈশ্বর একবার মুসা নবীকে (Moses) পাহাড়ের এক ফাটলের ভেতরে লুকিয়ে নিরাপদে রেখেছিলেন (Exodus 33:22)। বাইবেলের আরেক জায়গায় যিশু খ্রিষ্টকেও “শিলা” (Rock) বলা হয়েছে (1 Corinthians 10:4)।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/13.jpg", shape: "classic", caption: "", alt: "Veined marble, a long crack running down through a single line of text", 
+        epitaph: "Safe in the arms of Jesus.", 
+        translation: "“যিশুর বাহুডোরে নিরাপদ।”", 
+        notes: [["প্রেক্ষাপট", "মার্কিন গীতিকার ফ্যানি ক্রসবি (Fanny Crosby) ১৮৬৮ সালে একটি খ্রিষ্টীয় গান লিখেছিলেন, এটি তার প্রথম লাইন। বাইবেলে আছে, যিশু শিশুদের কোলে নিয়ে আশীর্বাদ করেছিলেন (Mark 10:16)।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/14.jpg", shape: "classic", caption: "", alt: "Marble with brown stains and four lines of small raised capitals", 
+        epitaph: "Dearest brother, thou hast left us,|Here thy loss we deeply feel,|But ’tis God that hath bereft us,|He can all our sorrows heal.", 
+        translation: "“প্রিয়তম ভাই, তুমি আমাদের ছেড়ে গেছ,|এখানে তোমার অভাব আমরা গভীরভাবে অনুভব করি,|তবু ঈশ্বরই তোমাকে আমাদের কাছ থেকে নিয়েছেন,|তিনিই পারেন আমাদের সব দুঃখ সারিয়ে দিতে।”", 
+        notes: [["প্রেক্ষাপট", "এটি মার্কিন ধর্মযাজক স্যামুয়েল ফ্রান্সিস স্মিথের (Samuel Francis Smith) লেখা উনিশ শতকের একটি শোকগীতির অংশ। মূল গানটি লেখা হয়েছিল এক তরুণীর মৃত্যুতে, সেখানে আছে “Dearest sister”। এই সমাধিতে ভাইয়ের জন্য তা বদলে “Dearest brother” করা হয়েছে।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/15.jpg", shape: "classic", caption: "", alt: "Tall marble slab patched with dark growth over six lines of italic lettering", 
+        epitaph: "Now the labourer’s task is o’er,|Now the battle day is past,|Now upon the Father’s shore|Lands the voyager at last.|Father, in thy gracious keeping|Leave we now thy servant sleeping.", 
+        translation: "“এখন শ্রমিকের কাজ শেষ,|এখন যুদ্ধের দিন ফুরিয়েছে,|এখন পিতার (ঈশ্বরের) তীরে|অবশেষে পৌঁছেছেন যাত্রী।|হে পিতা, তোমার করুণাময় আশ্রয়ে|তোমার ঘুমন্ত সেবককে আমরা রেখে যাচ্ছি।”", 
+        notes: [["প্রেক্ষাপট", "এটি ইংরেজ ধর্মযাজক জন এলারটনের (John Ellerton) লেখা শেষকৃত্যের একটি গান, প্রথম ছাপা হয় ১৮৭১ সালে। মূল গানে আছে “farther shore” (দূরের তীর), কিন্তু এই পাথরে খোদাই করা আছে “Father’s shore” (পিতার তীর)।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/16.jpg", shape: "classic", caption: "", alt: "Pale stone where only the drill holes of the blackletter remain", 
+        epitaph: "Thou art gone from a world of care,|The bliss of Heaven to share.", 
+        translation: "“দুঃখ-দুশ্চিন্তার পৃথিবী ছেড়ে তুমি চলে গেছ,|স্বর্গের পরম আনন্দের ভাগী হতে।”", 
+        notes: [["প্রেক্ষাপট", "এটি বাইবেলের বাণী নয়, সমাধিতে লেখা একটি স্মৃতিকবিতা। বাইবেলের শেষ বইয়ে এমন এক সময়ের কথা আছে, যখন মৃত্যু, শোক, কান্না বা যন্ত্রণা আর থাকবে না (Revelation 21:4)।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/17.jpg", shape: "classic", caption: "", alt: "Dark stone with pale, half-lost letters and one fallen leaf", 
+        epitaph: "Thy will be done.||She is safe in her Father’s home above,|In a place prepared by her Saviour’s love.", 
+        translation: "“তোমার ইচ্ছাই পূর্ণ হোক।||ঊর্ধ্বে তাঁর পিতার (ঈশ্বরের) গৃহে তিনি নিরাপদ,|তাঁর ত্রাণকর্তার ভালোবাসায় প্রস্তুত করা এক স্থানে।”", 
+        notes: [["প্রেক্ষাপট", "প্রথম লাইনটি যিশুর শেখানো প্রার্থনা থেকে নেওয়া (Matthew 6:10)। যে রাতে যিশু গ্রেপ্তার হন, সেই রাতের শেষ ভোজে তিনি শিষ্যদের বলেছিলেন, তাঁর পিতার (ঈশ্বরের) ঘরে থাকার অনেক জায়গা আছে, আর তিনি তাঁদের জন্য জায়গা প্রস্তুত করতে যাচ্ছেন (John 14:2)।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/18.jpg", shape: "classic", caption: "", alt: "Bordered marble with a psalm in tall, flaking black letters", 
+        epitaph: "Be merciful to me, O God,|because of your constant love,|great mercy wipe away my sins!|Wash away all my evil|and make me clean from my sins.", 
+        translation: "“হে ঈশ্বর, তোমার অটল ভালোবাসায়|আমার প্রতি দয়া করো,|তোমার মহান করুণায় আমার সব পাপ মুছে দাও!|আমার সব মন্দতা ধুয়ে দাও,|আমার পাপ থেকে আমাকে শুচি করো।”", 
+        notes: [["প্রেক্ষাপট", "এটি বাইবেলের গীতসংহিতার ৫১ নম্বর গীত থেকে নেওয়া (Psalm 51:1-2)। বাইবেল অনুযায়ী, রাজা দাউদ (King David) নিজের পাপের জন্য অনুতপ্ত হয়ে এই প্রার্থনা করেছিলেন।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/19.jpg", shape: "classic", caption: "", alt: "White slab above dark ground, some of its letters missing", 
+        epitaph: "He bore his pain and bore it well,|What he suffered none can tell.|Loved in life, treasured in death,|A beautiful memory is all we have left.||Requiescat in pace.", 
+        translation: "“নিজের যন্ত্রণা তিনি সয়েছেন, ধৈর্যের সঙ্গেই সয়েছেন,|কত কষ্ট পেয়েছেন, তা কেউ বলতে পারে না।|জীবনে ছিলেন ভালোবাসার, মৃত্যুতেও অমূল্য,|একটি সুন্দর স্মৃতিই শুধু আমাদের কাছে রয়ে গেছে।||তিনি শান্তিতে বিশ্রাম করুন।”", 
+        notes: [["প্রেক্ষাপট", "প্রথম চার লাইন একটি স্মৃতিকবিতা। শেষের “Requiescat in pace” মৃতদের জন্য একটি ল্যাটিন প্রার্থনা, যার সংক্ষিপ্ত রূপ R.I.P.।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/20.jpg", shape: "classic", caption: "", alt: "White slab whose letters survive only as rows of drill holes, dark ground below", 
+        epitaph: "Requiescat in pace.", 
+        translation: "“তিনি শান্তিতে বিশ্রাম করুন।”", 
+        notes: [["প্রেক্ষাপট", "এটি মৃতদের জন্য একটি ল্যাটিন প্রার্থনা, যার সংক্ষিপ্ত রূপ R.I.P.। পাথরে শব্দটির বানান খোদাই করা আছে “Requiscat”।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/21.jpg", shape: "classic", caption: "", alt: "Grey marble with eight lines of dark capitals", 
+        epitaph: "There are thoughts that never perish,|Bright, unfading, through long years;|So thy memory we cherish,|Shrined in hope, embalmed in tears.||She is safe in her Father’s home above,|In a place prepared by her Saviour’s love.", 
+        translation: "“কোনো কোনো ভাবনার মৃত্যু নেই—|দীর্ঘ ধূসর বছরের ওপারেও তারা জেগে থাকে, নক্ষত্রের মতো অমলিন;|তেমনি তোমার স্মৃতি আমরা রেখেছি হৃদয়ের গভীরে—|আশার নিভৃত বেদিতে, অশ্রুর শিশিরে অক্ষয় ক’রে।||ঊর্ধ্বে তাঁর পিতার (ঈশ্বরের) গৃহে তিনি নিরাপদ,|তাঁর ত্রাণকর্তার ভালোবাসায় প্রস্তুত করা এক স্থানে।”", 
+        notes: [["প্রেক্ষাপট", "প্রথম চার লাইনের কবিতাটি এই গির্জার আরেকটি সমাধিতেও আছে। শেষ দুই লাইনে আছে যিশুর একটি প্রতিশ্রুতির কথা। যে রাতে যিশু গ্রেপ্তার হন, সেই রাতের শেষ ভোজে তিনি শিষ্যদের বলেছিলেন, তাঁর পিতার (ঈশ্বরের) ঘরে থাকার অনেক জায়গা আছে, আর তিনি তাঁদের জন্য জায়গা প্রস্তুত করতে যাচ্ছেন (John 14:2)।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/22.jpg", shape: "classic", caption: "", alt: "Marble webbed with cracks, broken off along its right edge", 
+        epitaph: "Sincerely regretted by her friends.", 
+        translation: "“তাঁর বন্ধুদের আন্তরিক শোকে স্মরণীয়।”", 
+        notes: [["প্রেক্ষাপট", "পুরোনো ইংরেজিতে “regretted” বলতে বোঝাত, যাঁর জন্য শোক করা হয়। পাথরটি “friend” শব্দের ঠিক পরেই ভেঙে গেছে, তাই শেষের “s” অক্ষরটি অনুমান করে লেখা।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/23.jpg", shape: "classic", caption: "", alt: "Smooth pale marble with dark plain capitals", 
+        epitaph: "Thy will be done.", 
+        translation: "“তোমার ইচ্ছাই পূর্ণ হোক।”", 
+        notes: [["প্রেক্ষাপট", "যিশু তাঁর শিষ্যদের একটি প্রার্থনা শিখিয়েছিলেন, এটি সেই প্রার্থনারই একটি লাইন (Matthew 6:10)। পরে শত্রুরা তাঁকে ধরে নিয়ে যাওয়ার আগের মুহূর্তে, গেৎশিমানী (Gethsemane) নামের এক বাগানে বসে তিনি নিজেও ঈশ্বরকে এই কথাই বলেছিলেন (Matthew 26:42)। অর্থাৎ, আমি যা চাই তা নয়, তুমি (ঈশ্বর) যা চাও তা-ই হোক।"]] },
+      { src: "images/pauses/a-link-death-cannot-sever/24.jpg", shape: "classic", caption: "", alt: "Marble stained at one corner, a crack below two lines of italic lettering", 
+        epitaph: "There is a link death cannot sever,|Love and remembrance last for-ever.", 
+        translation: "“এমন এক বন্ধন আছে, মৃত্যুও যা ছিন্ন করতে পারে না,|ভালোবাসা আর স্মরণ থেকে যায় চিরকাল।”", 
+        notes: [["প্রেক্ষাপট", "এটি বাইবেলের বাণী নয়, প্রিয়জনের স্মরণে লেখা একটি কবিতা। তবে বাইবেলেও আছে, ভালোবাসা কখনো শেষ হয় না (1 Corinthians 13:8)।"]] }
+    ]
+  },
+  {
     id: "half-lit-rooms",
     title: "Half-Lit Rooms",
     note: "",
@@ -993,12 +1120,28 @@ $("collection-grid").innerHTML = COLLECTIONS.map(c => `
     ${picture(c.cover, c.title)}
     <figcaption><strong>${esc(c.title)}</strong><span>${c.photos.length} photographs</span></figcaption>
   </a>`).join("");
+/* a photograph with its epitaph, translation and context beside it */
+const verses = t => t.split("||").map(v => `<p>${esc(v).split("|").join("<br>")}</p>`).join("");
+function stoneHTML(s, n, c){
+  return `<article class="stone${s.shape === "classic-tall" ? " upright" : ""}">
+    <button class="tile" type="button" data-n="${n}" aria-label="Open photograph ${n + 1} of ${c.photos.length}">${picture(s, s.alt)}</button>
+    <div class="stone-text">
+      ${s.epitaph ? `<blockquote>${verses(s.epitaph)}</blockquote>` : ""}
+      <div class="bn" lang="bn">
+        ${s.heading ? `<h3>${esc(s.heading)}</h3>` : ""}
+        ${s.translation ? `<div class="stone-bn">${verses(s.translation)}</div>` : ""}
+        ${s.notes.map(([label, text]) => (label ? `<h4>${esc(label)}</h4>` : "") + `<p class="stone-note">${esc(text)}</p>`).join("")}
+      </div>
+    </div>
+  </article>`;
+}
 let currentSet = null;
 function showCollection(c){
   currentSet = { title: c.title, stills: c.photos };
   $("collection-title").textContent = c.title;
   $("collection-note").textContent = c.note || ""; $("collection-note").hidden = !c.note;
-  $("photo-grid").innerHTML = c.photos.map((s, n) => `
+  $("photo-grid").className = c.texts ? "stones" : "masonry";
+  $("photo-grid").innerHTML = c.texts ? c.photos.map((s, n) => stoneHTML(s, n, c)).join("") : c.photos.map((s, n) => `
     <button class="tile" type="button" data-n="${n}" aria-label="Open photograph ${n + 1} of ${c.photos.length}">
       ${picture(s, s.caption || c.title + ", photograph " + (n + 1))}
       ${s.caption ? `<figcaption><span>${esc(s.caption)}</span></figcaption>` : ""}
@@ -1115,7 +1258,7 @@ window.addEventListener("hashchange", route); route();
 let lbIndex = 0, lastFocus = null;
 function drawLightbox(){
   const s = current.stills[lbIndex], ratio = RATIO[s.shape] || RATIO.wide;
-  $("lb-media").innerHTML = `<img src="${esc(s.full || s.src)}" alt="${esc(s.caption || current.title)}"
+  $("lb-media").innerHTML = `<img src="${esc(s.full || s.src)}" alt="${esc(s.caption || s.alt || current.title)}"
      onerror="this.outerHTML='<span class=&quot;blank&quot; style=&quot;aspect-ratio:${ratio}&quot;></span>'">`;
   $("lb-count").textContent = `${lbIndex + 1} / ${current.stills.length}`;
   $("lb-cap").innerHTML = `<strong>${esc(current.title)}</strong>${s.caption ? "<br>" + esc(s.caption) : ""}`;
